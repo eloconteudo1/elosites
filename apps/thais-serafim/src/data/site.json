@@ -1,13 +1,18 @@
 {
   "nome": "Thaís Serafim",
-  "url": "https://prime-seagreen-dogfish-50.hostingersite.com",
+  "url": "https://www.thaisserafim.com.br",
   "descricao": "Neuropsicóloga em Umuarama e Campo Mourão. Avaliação neuropsicológica de crianças, adolescentes e adultos, com foco em compreender o funcionamento antes de nomear.",
   "conselho": "CRP",
   "registro": "CRP 08/18558",
-  "telefone": "PREENCHER",
-  "whatsapp": "PREENCHER",
-  "email": "PREENCHER",
+  "telefone": "(44) 99946-8006",
+  "whatsapp": "5544999468006",
+  "email": "serafim.sthais@gmail.com",
   "instagram": "PREENCHER",
   "facebook": "PREENCHER",
-  "endereco": { "rua": "Av. Rio Grande do Norte, 4149 - Zona V", "cidade": "Umuarama", "uf": "PR", "cep": "87504-000" }
+  "endereco": {
+    "rua": "Av. Rio Grande do Norte, 4149 - Zona V",
+    "cidade": "Umuarama",
+    "uf": "PR",
+    "cep": "87504-000"
+  }
 }

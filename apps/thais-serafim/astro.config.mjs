@@ -3,6 +3,6 @@ import sitemap from "@astrojs/sitemap";
 
 // TODO: trocar pelo domínio real da Thaís quando confirmado.
 export default defineConfig({
-  site: "https://prime-seagreen-dogfish-50.hostingersite.com",
+  site: "https://www.thaisserafim.com.br",
   integrations: [sitemap()],
 });

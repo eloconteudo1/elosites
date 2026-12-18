@@ -15,15 +15,21 @@ import "../styles/paleta.css";
 import "../styles/home.css";
 import site from "../data/site.json";
 import home from "../data/home.json";
-import logo from "../assets/logo.png";
-import foto from "../assets/thais.jpg";
+import logo from "../assets/logo-branco.png";
+import hero from "../assets/hero.webp";
+import consultorio from "../assets/consultorio.webp";
+import iconeAltas from "../assets/icone-altas-habilidades.png";
+import iconeApr from "../assets/icone-aprendizagem.png";
+import iconeDiag from "../assets/icone-diagnosticos.png";
+import iconeForm from "../assets/icone-formacao-branco.png";
 import bgAzul from "../assets/bg-azul.webp";
 import bgVerde from "../assets/bg-verde.webp";
 import curvasBege from "../assets/curvas-bege.svg";
 import curvasAzul from "../assets/curvas-azul.svg";
 import linhas from "../assets/linhas.svg";
 
-const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp) : "#contato";
+const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, home.contato.mensagem) : "#contato";
+const icones: Record<string, ImageMetadata> = { "altas-habilidades": iconeAltas, aprendizagem: iconeApr, diagnosticos: iconeDiag, "formacao-branco": iconeForm };
 const coresEtapa = ["#45594A", "#63766A", "#7D8E7A", "#8A7260", "#6C6056", "#2F4157"];
 const menu = [
   ["#home", "Home"], ["#sobre", "Quem sou"], ["#atendimentos", "Atendimentos"],
@@ -31,10 +37,10 @@ const menu = [
 ];
 const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 ---
-<Base site={site as any} titulo="Thaís Serafim | Neuropsicóloga em Umuarama e Campo Mourão" ogImage={foto.src}>
+<Base site={site as any} titulo="Thaís Serafim | Neuropsicóloga em Umuarama e Campo Mourão" ogImage={hero.src}>
   <header class="topo fundo-azul" style={bg(bgAzul)}>
     <div class="container">
-      <a class="logo-corte" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={208} loading="eager" /></a>
+      <a class="logo-link" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={208} loading="eager" /></a>
       <nav aria-label="Principal">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
       <a class="botao botao--bege" href={wa}>Agendar consulta</a>
     </div>
@@ -42,7 +48,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 
   <main>
     <section id="home" class="hero fundo-azul" style={bg(bgAzul)}>
-      <div class="hero-foto"><Image src={foto} alt="Thaís Serafim" widths={[640, 1100, 1600]} sizes="100vw" loading="eager" /></div>
+      <div class="hero-foto"><Image src={hero} alt="Thaís Serafim" widths={[640, 1100, 1600]} sizes="100vw" loading="eager" /></div>
       <div class="container">
         <div class="conteudo">
           <p class="eyebrow" style="color: var(--bege)">{home.hero.eyebrow}</p>
@@ -72,7 +78,8 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
         <div class="grade-atend">
           {home.atendimentos.map((a) => (
             <div class:list={["card-atend", { "card-atend--destaque": a.destaque }]} id={a.destaque ? "formacao" : undefined}>
-              <strong>{a.titulo}</strong>
+              {icones[a.icone] && <Image class="icone" src={icones[a.icone]} alt="" width={84} height={84} />}
+              <strong><a href={preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, a.mensagem) : "#contato"} data-evento="whatsapp_click">{a.titulo}</a></strong>
               {a.descricao && <small>{a.descricao}</small>}
             </div>
           ))}
@@ -107,7 +114,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
     <section id="sobre" class="secao sobre fundo-azul" style={bg(bgAzul)}>
       <img class="deco" src={curvasAzul.src} alt="" aria-hidden="true" style="left:-120px;bottom:-140px;width:420px" />
       <div class="container">
-        <div class="sobre-foto"><Image src={foto} alt="Thaís Serafim" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
+        <div class="sobre-foto"><Image src={consultorio} alt="Thaís Serafim no consultório" widths={[480, 800, 1100]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
         <div>
           <h2>{home.sobre.titulo}<br /><i>{home.sobre.tituloDestaque}</i></h2>
           <p class="texto">{home.sobre.texto}</p>
@@ -159,7 +166,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
     <div class="container">
       <div>
         <div>
-          <a class="logo-corte" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={424} /></a>
+          <a class="logo-link logo-rodape" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={424} /></a>
           <p class="peq" style="margin-top:1rem">{site.registro}</p>
         </div>
         <div>

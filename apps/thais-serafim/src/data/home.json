@@ -11,26 +11,73 @@
     "texto": "Compreender seu funcionamento cognitivo, reconhecer dificuldades, identificar potencialidades e orientar decisões."
   },
   "atendimentos": [
-    { "titulo": "Investigação de TDAH" },
-    { "titulo": "Investigação de TEA" },
-    { "titulo": "Altas habilidades e superdotação" },
-    { "titulo": "Dificuldades de aprendizagem" },
-    { "titulo": "Apoio a diagnósticos clínicos" },
-    { "titulo": "Formação para profissionais", "descricao": "Cursos, supervisões, mentorias e palestras.", "destaque": true }
+    {
+      "titulo": "Investigação de TDAH",
+      "icone": "tdah",
+      "mensagem": "Olá, gostaria de saber sobre a investigação de TDAH."
+    },
+    {
+      "titulo": "Investigação de TEA",
+      "icone": "tea",
+      "mensagem": "Olá, gostaria de saber sobre a investigação de TEA."
+    },
+    {
+      "titulo": "Altas habilidades e superdotação",
+      "icone": "altas-habilidades",
+      "mensagem": "Olá, gostaria de saber sobre a identificação de altas habilidades."
+    },
+    {
+      "titulo": "Dificuldades de aprendizagem",
+      "icone": "aprendizagem",
+      "mensagem": "Olá, gostaria de saber sobre a investigação de dificuldades de aprendizagem."
+    },
+    {
+      "titulo": "Apoio a diagnósticos clínicos",
+      "icone": "diagnosticos",
+      "mensagem": "Olá, gostaria de saber sobre apoio a diagnósticos clínicos."
+    },
+    {
+      "titulo": "Formação para profissionais",
+      "descricao": "Cursos, supervisões, mentorias e palestras.",
+      "destaque": true,
+      "icone": "formacao-branco",
+      "mensagem": "Olá, gostaria de saber sobre cursos, mentorias e supervisões."
+    }
   ],
-  "frase": { "linha1": "Diagnóstico não é sentença,", "linha2": "é ponto de partida." },
+  "frase": {
+    "linha1": "Diagnóstico não é sentença,",
+    "linha2": "é ponto de partida."
+  },
   "etapas": {
     "titulo": "Como funciona a avaliação",
     "tituloDestaque": "neuropsicológica?",
     "texto": "Um processo realizado em etapas, que permite uma compreensão cuidadosa e aprofundada do funcionamento cognitivo e emocional.",
     "nota": "Cada etapa tem duração própria. O prazo total é combinado na entrevista inicial, conforme a demanda e a complexidade do caso.",
     "itens": [
-      { "rotulo": "Primeiro encontro", "titulo": "Entrevista inicial" },
-      { "rotulo": "Em sessões", "titulo": "Aplicação de testes" },
-      { "rotulo": "Em contexto", "titulo": "Visita escolar" },
-      { "rotulo": "Em rede", "titulo": "Alinhamento com outros profissionais" },
-      { "rotulo": "Bastidores", "titulo": "Análise clínica" },
-      { "rotulo": "Entrega", "titulo": "Devolutiva e orientações" }
+      {
+        "rotulo": "Primeiro encontro",
+        "titulo": "Entrevista inicial"
+      },
+      {
+        "rotulo": "Em sessões",
+        "titulo": "Aplicação de testes"
+      },
+      {
+        "rotulo": "Em contexto",
+        "titulo": "Visita escolar"
+      },
+      {
+        "rotulo": "Em rede",
+        "titulo": "Alinhamento com outros profissionais"
+      },
+      {
+        "rotulo": "Bastidores",
+        "titulo": "Análise clínica"
+      },
+      {
+        "rotulo": "Entrega",
+        "titulo": "Devolutiva e orientações"
+      }
     ]
   },
   "sobre": {
@@ -38,22 +85,64 @@
     "tituloDestaque": "Thaís Serafim.",
     "texto": "Sou psicóloga, neuropsicóloga, especialista em avaliação psicológica e apaixonada pela relação entre comportamento e desenvolvimento humano.",
     "destaques": [
-      { "valor": "12+", "rotulo": "Anos de experiência clínica", "grande": true },
-      { "valor": "Professora", "rotulo": "Universitária" },
-      { "valor": "Mestrado", "rotulo": "UNESPAR" },
-      { "valor": "Doutorado", "rotulo": "UEM" }
+      {
+        "valor": "12+",
+        "rotulo": "Anos de experiência clínica",
+        "grande": true
+      },
+      {
+        "valor": "Professora",
+        "rotulo": "Universitária"
+      },
+      {
+        "valor": "Mestrado",
+        "rotulo": "UNESPAR"
+      },
+      {
+        "valor": "Doutorado",
+        "rotulo": "UEM"
+      }
     ]
   },
   "faq": [
-    { "p": "Quando procurar uma avaliação neuropsicológica?", "r": "Quando existem dúvidas sobre o funcionamento cognitivo, dificuldades de aprendizagem, atenção, memória ou comportamento que necessitam de investigação especializada." },
-    { "p": "A avaliação neuropsicológica é indicada para adultos?", "r": "Sim. A avaliação pode ser realizada em diferentes fases da vida, incluindo a idade adulta." },
-    { "p": "Preciso de encaminhamento médico?", "r": "Em geral, não é necessário encaminhamento médico para procurar uma avaliação particular." },
-    { "p": "Quanto tempo dura uma avaliação?", "r": "A duração varia conforme a demanda, a complexidade do caso e os procedimentos necessários." },
-    { "p": "A avaliação permite chegar a um diagnóstico?", "r": "A avaliação contribui para a investigação de hipóteses diagnósticas, considerando a história individual e a integração dos resultados." },
-    { "p": "O que recebo ao final da avaliação?", "r": "Uma devolutiva com os resultados, a documentação pertinente e as orientações decorrentes da investigação." }
+    {
+      "p": "Quando procurar uma avaliação neuropsicológica?",
+      "r": "Quando existem dúvidas sobre o funcionamento cognitivo, dificuldades de aprendizagem, atenção, memória ou comportamento que necessitam de investigação especializada."
+    },
+    {
+      "p": "A avaliação neuropsicológica é indicada para adultos?",
+      "r": "Sim. A avaliação pode ser realizada em diferentes fases da vida, incluindo a idade adulta."
+    },
+    {
+      "p": "Preciso de encaminhamento médico?",
+      "r": "Em geral, não é necessário encaminhamento médico para procurar uma avaliação particular."
+    },
+    {
+      "p": "Quanto tempo dura uma avaliação?",
+      "r": "A duração varia conforme a demanda, a complexidade do caso e os procedimentos necessários."
+    },
+    {
+      "p": "A avaliação permite chegar a um diagnóstico?",
+      "r": "A avaliação contribui para a investigação de hipóteses diagnósticas, considerando a história individual e a integração dos resultados."
+    },
+    {
+      "p": "O que recebo ao final da avaliação?",
+      "r": "Uma devolutiva com os resultados, a documentação pertinente e as orientações decorrentes da investigação."
+    }
   ],
   "locais": [
-    { "cidade": "Umuarama", "nome": "Instituto Evoá", "endereco": "Av. Rio Grande do Norte, 4149 - Zona V, Umuarama - PR, 87504-000" },
-    { "cidade": "Campo Mourão", "nome": "Clínica Idealizze", "endereco": "Avenida Armelindo Trombini, 3426, Campo Mourão - PR" }
-  ]
+    {
+      "cidade": "Umuarama",
+      "nome": "Instituto Evoá",
+      "endereco": "Av. Rio Grande do Norte, 4149 - Zona V, Umuarama - PR, 87504-000"
+    },
+    {
+      "cidade": "Campo Mourão",
+      "nome": "Clínica Idealizze",
+      "endereco": "Avenida Armelindo Trombini, 3426, Campo Mourão - PR"
+    }
+  ],
+  "contato": {
+    "mensagem": "Olá, gostaria de agendar uma avaliação neuropsicológica."
+  }
 }
