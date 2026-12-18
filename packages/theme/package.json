@@ -1,0 +1,13 @@
+{
+  "name": "@elo/theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./layouts/*": "./src/layouts/*",
+    "./components/*": "./src/components/*",
+    "./lib/*": "./src/lib/*",
+    "./styles/*": "./src/styles/*"
+  },
+  "peerDependencies": { "astro": "^7.0.0" }
+}

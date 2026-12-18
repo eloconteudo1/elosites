@@ -1,0 +1,19 @@
+/* Tokens base. Cada app sobrescreve as cores em src/styles/paleta.css */
+:root {
+  --cor-primaria: #2f5d50;
+  --cor-primaria-contraste: #ffffff;
+  --cor-fundo: #ffffff;
+  --cor-superficie: #f6f4f0;
+  --cor-texto: #1d2624;
+  --cor-texto-suave: #4a5552;
+  --cor-whatsapp: #1f8f4e;
+  --fonte-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --raio: 12px;
+  --tap: 48px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font-family: var(--fonte-base); font-size: 1rem; line-height: 1.6; color: var(--cor-texto); background: var(--cor-fundo); }
+a { color: var(--cor-primaria); }
+.container { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 1.25rem; border-radius: var(--raio); background: var(--cor-primaria); color: var(--cor-primaria-contraste); text-decoration: none; font-weight: 600; }

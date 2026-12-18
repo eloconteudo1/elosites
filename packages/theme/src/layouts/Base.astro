@@ -1,0 +1,54 @@
+---
+import "../styles/tokens.css";
+import CookieBanner from "../components/CookieBanner.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import { schemaPrincipal } from "../lib/schema";
+import type { SiteData } from "../lib/schema";
+
+interface Props { site: SiteData; titulo: string; descricao?: string; ogImage?: string; }
+const { site, titulo, descricao = site.descricao, ogImage } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = ogImage ? new URL(ogImage, site.url).href : undefined;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {schemaPrincipal(site).map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {site.gtmId && (
+      <script is:inline define:vars={{ gtmId: site.gtmId }}>
+        // GTM só carrega após consentimento de estatística ou marketing.
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+        function carregar(c) {
+          gtag("consent", "update", { analytics_storage: c.estatistica ? "granted" : "denied", ad_storage: c.marketing ? "granted" : "denied", ad_user_data: c.marketing ? "granted" : "denied", ad_personalization: c.marketing ? "granted" : "denied" });
+          if ((c.estatistica || c.marketing) && !window.__gtm) {
+            window.__gtm = true;
+            var s = document.createElement("script");
+            s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId;
+            window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+            document.head.appendChild(s);
+          }
+        }
+        try { var salvo = JSON.parse(localStorage.getItem("elo_consent")); if (salvo) carregar(salvo); } catch (e) {}
+        window.addEventListener("elo-consent", function (e) { carregar(e.detail); });
+      </script>
+    )}
+  </head>
+  <body>
+    <slot />
+    <WhatsAppFloat numero={site.whatsapp} />
+    <CookieBanner />
+  </body>
+</html>

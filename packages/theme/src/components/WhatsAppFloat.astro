@@ -1,0 +1,8 @@
+---
+import { whatsappLink } from "../lib/schema";
+const { numero } = Astro.props;
+---
+<a class="wa" href={whatsappLink(numero)} data-evento="whatsapp_click" aria-label="Agendar pelo WhatsApp" rel="noopener">WhatsApp</a>
+<style>
+  .wa { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; min-height: var(--tap); min-width: var(--tap); padding: 0 1.25rem; display: inline-flex; align-items: center; border-radius: 999px; background: var(--cor-whatsapp); color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+</style>

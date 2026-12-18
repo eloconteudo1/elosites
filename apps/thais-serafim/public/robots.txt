@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prime-seagreen-dogfish-50.hostingersite.com/sitemap-index.xml

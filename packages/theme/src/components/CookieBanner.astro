@@ -1,0 +1,39 @@
+---
+// Banner granular. Rejeitar tem o mesmo peso visual de aceitar.
+// GTM só é carregado depois do consentimento (ver Base.astro).
+---
+<div id="cookie-banner" role="dialog" aria-label="Preferências de cookies" hidden>
+  <p>Usamos cookies necessários para o site funcionar. Com sua permissão, usamos também cookies de estatística e de marketing.</p>
+  <label><input type="checkbox" checked disabled /> Necessários</label>
+  <label><input type="checkbox" id="ck-estatistica" /> Estatística</label>
+  <label><input type="checkbox" id="ck-marketing" /> Marketing</label>
+  <div class="acoes">
+    <button type="button" id="ck-rejeitar" class="botao">Rejeitar</button>
+    <button type="button" id="ck-salvar" class="botao">Salvar escolhas</button>
+    <button type="button" id="ck-aceitar" class="botao">Aceitar todos</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var KEY = "elo_consent";
+    var el = document.getElementById("cookie-banner");
+    function salvar(c) {
+      localStorage.setItem(KEY, JSON.stringify(c));
+      el.hidden = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "consent_update", consent: c });
+      window.dispatchEvent(new CustomEvent("elo-consent", { detail: c }));
+    }
+    if (!localStorage.getItem(KEY)) el.hidden = false;
+    document.getElementById("ck-rejeitar").onclick = function () { salvar({ estatistica: false, marketing: false }); };
+    document.getElementById("ck-aceitar").onclick = function () { salvar({ estatistica: true, marketing: true }); };
+    document.getElementById("ck-salvar").onclick = function () {
+      salvar({ estatistica: document.getElementById("ck-estatistica").checked, marketing: document.getElementById("ck-marketing").checked });
+    };
+  })();
+</script>
+<style>
+  #cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--cor-superficie); border-top: 1px solid #0002; padding: 1rem; display: grid; gap: .5rem; max-height: 60vh; overflow: auto; }
+  #cookie-banner[hidden] { display: none; }
+  .acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+</style>

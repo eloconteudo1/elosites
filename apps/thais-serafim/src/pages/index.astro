@@ -1,0 +1,11 @@
+---
+import Base from "@elo/theme/layouts/Base.astro";
+import site from "../data/site.json";
+import "../styles/paleta.css";
+---
+<Base site={site as any} titulo={`${site.nome} | Neuropsicologia em Umuarama e Campo Mourão`}>
+  <main class="container">
+    <h1>{site.nome}</h1>
+    <p>Estrutura base. Conteúdo entra quando os dados do cliente chegarem.</p>
+  </main>
+</Base>
