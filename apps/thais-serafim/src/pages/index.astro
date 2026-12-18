@@ -2,6 +2,7 @@
 import "@fontsource/playfair-display/400.css";
 import "@fontsource/playfair-display/400-italic.css";
 import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/700.css";
 import "@fontsource/dm-sans/300.css";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
@@ -9,6 +10,7 @@ import "@fontsource/dm-sans/700.css";
 import { Image } from "astro:assets";
 import Base from "@elo/theme/layouts/Base.astro";
 import Faq from "@elo/theme/components/Faq.astro";
+import IconesSociais from "@elo/theme/components/IconesSociais.astro";
 import { preenchido, mapsLink } from "@elo/theme/lib/links";
 import { whatsappLink } from "@elo/theme/lib/schema";
 import "../styles/paleta.css";
@@ -18,18 +20,24 @@ import home from "../data/home.json";
 import logo from "../assets/logo-branco.png";
 import hero from "../assets/hero.webp";
 import consultorio from "../assets/consultorio.webp";
-import iconeAltas from "../assets/icone-altas-habilidades.png";
-import iconeApr from "../assets/icone-aprendizagem.png";
-import iconeDiag from "../assets/icone-diagnosticos.png";
-import iconeForm from "../assets/icone-formacao-branco.png";
 import bgAzul from "../assets/bg-azul.webp";
 import bgVerde from "../assets/bg-verde.webp";
 import curvasBege from "../assets/curvas-bege.svg";
 import curvasAzul from "../assets/curvas-azul.svg";
 import linhas from "../assets/linhas.svg";
+import tdah from "../assets/icones/tdah.svg";
+import tea from "../assets/icones/tea.svg";
+import altas from "../assets/icones/altas-habilidades.svg";
+import aprendizagem from "../assets/icones/aprendizagem.svg";
+import diagnosticos from "../assets/icones/diagnosticos.svg";
+import formacao from "../assets/icones/formacao.svg";
+import mapaUmuarama from "../assets/mapa-umuarama.svg";
+import mapaCampoMourao from "../assets/mapa-campo-mourao.svg";
 
 const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, home.contato.mensagem) : "#contato";
-const icones: Record<string, ImageMetadata> = { "altas-habilidades": iconeAltas, aprendizagem: iconeApr, diagnosticos: iconeDiag, "formacao-branco": iconeForm };
+const waServico = (m: string) => preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, m) : "#contato";
+const icones: Record<string, ImageMetadata> = { tdah, tea, "altas-habilidades": altas, aprendizagem, diagnosticos, formacao };
+const mapas: Record<string, ImageMetadata> = { umuarama: mapaUmuarama, "campo-mourao": mapaCampoMourao };
 const coresEtapa = ["#45594A", "#63766A", "#7D8E7A", "#8A7260", "#6C6056", "#2F4157"];
 const menu = [
   ["#home", "Home"], ["#sobre", "Quem sou"], ["#atendimentos", "Atendimentos"],
@@ -40,26 +48,33 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 <Base site={site as any} titulo="Thaís Serafim | Neuropsicóloga em Umuarama e Campo Mourão" ogImage={hero.src}>
   <header class="topo fundo-azul" style={bg(bgAzul)}>
     <div class="container">
-      <a class="logo-link" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={208} loading="eager" /></a>
-      <nav aria-label="Principal">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
-      <a class="botao botao--bege" href={wa}>Agendar consulta</a>
+      <a class="logo-link" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={220} loading="eager" /></a>
+      <nav class="nav-desk" aria-label="Principal">{menu.map(([h, t], i) => <a href={h} aria-current={i === 0 ? "true" : undefined}>{t}</a>)}</nav>
+      <div class="topo-acoes">
+        <a class="botao botao--bege" href={wa}><span class="so-desk">Agendar consulta</span><span class="so-mob">Agendar</span></a>
+        <details class="menu-mob">
+          <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 13h18M3 19h12" stroke="#F5F1EE" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg></summary>
+          <nav aria-label="Menu">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <main>
-    <section id="home" class="hero fundo-azul" style={bg(bgAzul)}>
-      <div class="hero-foto"><Image src={hero} alt="Thaís Serafim" widths={[640, 1100, 1600]} sizes="100vw" loading="eager" /></div>
+    <section id="home" class="hero" style={`--bg:url(${bgAzul.src})`}>
+      <div class="hero-foto"><Image src={hero} alt="Thaís Serafim sentada na poltrona do consultório" widths={[640, 1100, 1600]} sizes="(min-width: 960px) 64vw, 100vw" loading="eager" /></div>
       <div class="container">
         <div class="conteudo">
-          <p class="eyebrow" style="color: var(--bege)">{home.hero.eyebrow}</p>
+          <p class="eyebrow"><span class="so-desk">{home.hero.eyebrow}</span><span class="so-mob">{home.hero.eyebrowMobile}</span></p>
           <h1>{home.hero.titulo} <i>{home.hero.tituloDestaque}</i></h1>
-          <p class="nome">{site.nome}</p>
-          <p class="sub">{home.hero.subtitulo}</p>
-          <p class="crp">{site.registro}</p>
+          <p class="nome so-desk">{site.nome}</p>
+          <p class="sub"><span class="so-desk">{home.hero.subtitulo}</span><span class="so-mob">{home.hero.subtituloMobile}</span></p>
+          <p class="crp so-desk">{site.registro}</p>
           <div class="acoes">
-            <a class="botao botao--claro" href={wa}>Agendar avaliação</a>
-            <a class="botao botao--contorno" href="#sobre">Conheça a Thaís</a>
+            <a class="botao botao--claro" href={wa}>Agendar avaliação <span aria-hidden="true" class="so-mob">→</span></a>
+            <a class="botao botao--contorno so-desk" href="#sobre">Conheça a Thaís</a>
           </div>
+          <p class="local-mob so-mob">{home.hero.localMobile}</p>
         </div>
       </div>
     </section>
@@ -67,6 +82,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
     <section class="secao intro centro">
       <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="right:-90px;top:-70px;width:380px" />
       <div class="container">
+        <svg class="olho" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 12C9 3 37 3 44 12c-7 9-35 9-42 0Z" fill="none" stroke="#45594A" stroke-width="1.4" /><circle cx="23" cy="12" r="2.6" fill="#45594A" /></svg>
         <h2>{home.intro.titulo} <i>{home.intro.tituloDestaque}</i></h2>
         <p>{home.intro.texto}</p>
       </div>
@@ -78,8 +94,8 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
         <div class="grade-atend">
           {home.atendimentos.map((a) => (
             <div class:list={["card-atend", { "card-atend--destaque": a.destaque }]} id={a.destaque ? "formacao" : undefined}>
-              {icones[a.icone] && <Image class="icone" src={icones[a.icone]} alt="" width={84} height={84} />}
-              <strong><a href={preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, a.mensagem) : "#contato"} data-evento="whatsapp_click">{a.titulo}</a></strong>
+              <img class="icone" src={icones[a.icone].src} alt="" width="84" height="84" loading="lazy" />
+              <strong><a href={waServico(a.mensagem)} data-evento="whatsapp_click">{a.titulo}</a></strong>
               {a.descricao && <small>{a.descricao}</small>}
             </div>
           ))}
@@ -94,31 +110,38 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
     <section class="secao etapas">
       <img class="deco" src={linhas.src} alt="" aria-hidden="true" style="right:-140px;top:60px;width:460px" />
       <div class="container">
-        <div class="cab centro">
+        <div class="cab">
           <h2>{home.etapas.titulo} <i>{home.etapas.tituloDestaque}</i></h2>
           <p>{home.etapas.texto}</p>
         </div>
-        <ol class="lista-etapas">
-          {home.etapas.itens.map((e, i) => (
-            <li>
-              <span class="num" style={`background:${coresEtapa[i]}`}>{String(i + 1).padStart(2, "0")}</span>
-              <p class="eyebrow">{e.rotulo}</p>
-              <h3>{e.titulo}</h3>
-            </li>
-          ))}
-        </ol>
-        <p class="nota">{home.etapas.nota}</p>
+        <div class="trilha">
+          <svg class="curva curva-desk" viewBox="0 0 1180 40" preserveAspectRatio="none" aria-hidden="true"><path d="M98 20 C 160 4, 235 4, 295 20 S 430 36, 492 20 S 630 4, 688 20 S 825 36, 885 20 S 1020 4, 1082 20" fill="none" stroke="#C9B49F" stroke-width="1.5" stroke-linecap="round" /></svg>
+          <svg class="curva curva-mob" viewBox="0 0 120 780" preserveAspectRatio="none" aria-hidden="true"><path d="M21 0C21 60 45 70 45 130 45 190 21 200 21 260 21 320 45 330 45 390 45 450 21 460 21 520 21 580 45 590 45 650 45 710 21 720 21 780" fill="none" stroke="#E3D5C8" stroke-width="7" stroke-linecap="round" /></svg>
+          <ol class="lista-etapas">
+            {home.etapas.itens.map((e, i) => (
+              <li>
+                <span class="num" style={`background:${coresEtapa[i]}`}>{String(i + 1).padStart(2, "0")}</span>
+                <div><p class="eyebrow">{e.rotulo}</p><h3>{e.titulo}</h3></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p class="nota so-desk">{home.etapas.nota}</p>
       </div>
     </section>
 
     <section id="sobre" class="secao sobre fundo-azul" style={bg(bgAzul)}>
       <img class="deco" src={curvasAzul.src} alt="" aria-hidden="true" style="left:-120px;bottom:-140px;width:420px" />
       <div class="container">
-        <div class="sobre-foto"><Image src={consultorio} alt="Thaís Serafim no consultório" widths={[480, 800, 1100]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
-        <div>
-          <h2>{home.sobre.titulo}<br /><i>{home.sobre.tituloDestaque}</i></h2>
+        <h2 class="sobre-titulo">{home.sobre.titulo}<br /><i>{home.sobre.tituloDestaque}</i></h2>
+        <div class="sobre-foto">
+          <Image class="so-desk" src={hero} alt="Thaís Serafim" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 100vw" />
+          <Image class="so-mob" src={consultorio} alt="Thaís Serafim no consultório" widths={[342, 684, 1100]} sizes="100vw" />
+        </div>
+        <div class="sobre-texto">
           <p class="texto">{home.sobre.texto}</p>
           <p class="crp">{site.registro}</p>
+          <a class="botao botao--bege" href="#sobre">Conheça minha trajetória <span aria-hidden="true">→</span></a>
           <div class="destaques">
             {home.sobre.destaques.map((d) => (
               <div><b class:list={{ grande: d.grande }}>{d.valor}</b><span>{d.rotulo}</span></div>
@@ -129,13 +152,16 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
     </section>
 
     <section class="secao faq-sec">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="left:-100px;bottom:-120px;width:360px" />
       <div class="container">
-        <div>
+        <div class="faq-intro">
           <h2>Perguntas <i>frequentes.</i></h2>
-          <p>Ainda tem dúvidas? Clique em cada pergunta para abrir a resposta, ou fale comigo.</p>
-          <p>Ficou com outra dúvida? <a href="#contato">Escreva para mim</a>.</p>
+          <p class="so-desk">Ainda tem dúvidas? Clique em cada pergunta para abrir a resposta, ou fale comigo.</p>
+          <p class="so-mob">{home.faq_dica}</p>
+          <p class="so-desk">Ficou com outra dúvida? <a href="#contato">Escreva para mim</a>.</p>
         </div>
         <Faq itens={home.faq} />
+        <p class="faq-fim so-mob">Ficou com outra dúvida? <a href="#contato">Escreva para mim</a>.</p>
       </div>
     </section>
 
@@ -148,12 +174,13 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
               <h3>{l.cidade}</h3>
               <p class="nome">{l.nome}</p>
               <p class="end">{l.endereco}</p>
+              <div class="mapa"><img src={mapas[l.mapa].src} alt="" aria-hidden="true" loading="lazy" /><span>Mapa provisório · {l.cidade}</span></div>
               <a href={mapsLink(l.endereco)} rel="noopener">Como chegar →</a>
             </div>
           ))}
         </div>
         <div class="cta">
-          <a class="botao" href={wa} data-evento="whatsapp_click">Fale pelo WhatsApp →</a>
+          <a class="botao" href={wa} data-evento="whatsapp_click">Fale pelo WhatsApp <span aria-hidden="true">→</span></a>
           {(preenchido(site.telefone) || preenchido(site.email)) && (
             <p>{[preenchido(site.telefone) && site.telefone, preenchido(site.email) && site.email].filter(Boolean).join(" · ")}</p>
           )}
@@ -164,30 +191,26 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 
   <footer class="rodape fundo-azul" style={bg(bgAzul)}>
     <div class="container">
-      <div>
-        <div>
-          <a class="logo-link logo-rodape" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={424} /></a>
-          <p class="peq" style="margin-top:1rem">{site.registro}</p>
-        </div>
-        <div>
-          <p class="eyebrow">Navegue</p>
+      <div class="rodape-grade">
+        <a class="logo-link logo-rodape" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={424} /></a>
+        <div class="col-nav">
+          <p class="eyebrow so-desk">Navegue</p>
           <nav aria-label="Rodapé">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
         </div>
-        <div>
-          <p class="eyebrow">Onde atendo</p>
-          <p style="margin-top:1rem">{home.locais.map((l) => <>{l.cidade} — {l.nome}<br /></>)}</p>
+        <div class="col-contato so-desk">
+          <p class="eyebrow">Entre em contato</p>
+          {preenchido(site.whatsapp) && <p class="linha"><a href={wa} data-evento="whatsapp_click">WhatsApp {site.telefone}</a></p>}
+          <p class="linha">{home.locais.map((l) => <>{l.nome} — {l.cidade}<br /></>)}</p>
         </div>
-        {(preenchido(site.instagram) || preenchido(site.facebook)) && (
-          <div>
-            <p class="eyebrow">Me siga</p>
-            <nav aria-label="Redes sociais">
-              {preenchido(site.instagram) && <a href={site.instagram} rel="noopener">Instagram</a>}
-              {preenchido(site.facebook) && <a href={site.facebook} rel="noopener">Facebook</a>}
-            </nav>
-          </div>
-        )}
+        <div class="col-redes">
+          <p class="eyebrow so-desk">Me siga</p>
+          <IconesSociais instagram={site.instagram} facebook={site.facebook} whatsapp={site.whatsapp} />
+        </div>
       </div>
-      <p class="legal">© {new Date().getFullYear()} Thaís Serafim — Todos os direitos reservados. · Desenvolvido por ELO Comunicação</p>
+      <div class="legal">
+        <p class="so-desk">© {new Date().getFullYear()} Thaís Serafim — Todos os direitos reservados. · Desenvolvido por ELO Comunicação</p>
+        <p class="so-mob">© {new Date().getFullYear()} Thaís Serafim · {site.registro}<br />Desenvolvido por ELO Comunicação</p>
+      </div>
     </div>
   </footer>
 </Base>

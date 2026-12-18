@@ -3,7 +3,10 @@
     "eyebrow": "Neuropsicóloga em Umuarama e Campo Mourão",
     "titulo": "Compreender para orientar, orientar para",
     "tituloDestaque": "transformar.",
-    "subtitulo": "Avaliação neuropsicológica de crianças, adolescentes e adultos, com foco em compreender o funcionamento antes de nomear."
+    "subtitulo": "Avaliação neuropsicológica de crianças, adolescentes e adultos, com foco em compreender o funcionamento antes de nomear.",
+    "eyebrowMobile": "Psicóloga e neuropsicóloga",
+    "subtituloMobile": "Avaliação neuropsicológica de crianças, adolescentes e adultos.",
+    "localMobile": "Umuarama e Campo Mourão — PR"
   },
   "intro": {
     "titulo": "O que uma avaliação neuropsicológica",
@@ -40,7 +43,7 @@
       "titulo": "Formação para profissionais",
       "descricao": "Cursos, supervisões, mentorias e palestras.",
       "destaque": true,
-      "icone": "formacao-branco",
+      "icone": "formacao",
       "mensagem": "Olá, gostaria de saber sobre cursos, mentorias e supervisões."
     }
   ],
@@ -134,15 +137,18 @@
     {
       "cidade": "Umuarama",
       "nome": "Instituto Evoá",
-      "endereco": "Av. Rio Grande do Norte, 4149 - Zona V, Umuarama - PR, 87504-000"
+      "endereco": "Av. Rio Grande do Norte, 4149 - Zona V, Umuarama - PR, 87504-000",
+      "mapa": "umuarama"
     },
     {
       "cidade": "Campo Mourão",
       "nome": "Clínica Idealizze",
-      "endereco": "Avenida Armelindo Trombini, 3426, Campo Mourão - PR"
+      "endereco": "Avenida Armelindo Trombini, 3426, Campo Mourão - PR",
+      "mapa": "campo-mourao"
     }
   ],
   "contato": {
     "mensagem": "Olá, gostaria de agendar uma avaliação neuropsicológica."
-  }
+  },
+  "faq_dica": "Toque para abrir a resposta, ou fale comigo."
 }
