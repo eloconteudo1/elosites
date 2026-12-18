@@ -1,11 +1,186 @@
 ---
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/dm-sans/300.css";
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/700.css";
+import { Image } from "astro:assets";
 import Base from "@elo/theme/layouts/Base.astro";
-import site from "../data/site.json";
+import Faq from "@elo/theme/components/Faq.astro";
+import { preenchido, mapsLink } from "@elo/theme/lib/links";
+import { whatsappLink } from "@elo/theme/lib/schema";
 import "../styles/paleta.css";
+import "../styles/home.css";
+import site from "../data/site.json";
+import home from "../data/home.json";
+import logo from "../assets/logo.png";
+import foto from "../assets/thais.jpg";
+import bgAzul from "../assets/bg-azul.webp";
+import bgVerde from "../assets/bg-verde.webp";
+import curvasBege from "../assets/curvas-bege.svg";
+import curvasAzul from "../assets/curvas-azul.svg";
+import linhas from "../assets/linhas.svg";
+
+const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp) : "#contato";
+const coresEtapa = ["#45594A", "#63766A", "#7D8E7A", "#8A7260", "#6C6056", "#2F4157"];
+const menu = [
+  ["#home", "Home"], ["#sobre", "Quem sou"], ["#atendimentos", "Atendimentos"],
+  ["#formacao", "Formações"], ["#contato", "Contato"],
+];
+const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 ---
-<Base site={site as any} titulo={`${site.nome} | Neuropsicologia em Umuarama e Campo Mourão`}>
-  <main class="container">
-    <h1>{site.nome}</h1>
-    <p>Estrutura base. Conteúdo entra quando os dados do cliente chegarem.</p>
+<Base site={site as any} titulo="Thaís Serafim | Neuropsicóloga em Umuarama e Campo Mourão" ogImage={foto.src}>
+  <header class="topo fundo-azul" style={bg(bgAzul)}>
+    <div class="container">
+      <a class="logo-corte" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={208} loading="eager" /></a>
+      <nav aria-label="Principal">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+      <a class="botao botao--bege" href={wa}>Agendar consulta</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero fundo-azul" style={bg(bgAzul)}>
+      <div class="hero-foto"><Image src={foto} alt="Thaís Serafim" widths={[640, 1100, 1600]} sizes="100vw" loading="eager" /></div>
+      <div class="container">
+        <div class="conteudo">
+          <p class="eyebrow" style="color: var(--bege)">{home.hero.eyebrow}</p>
+          <h1>{home.hero.titulo} <i>{home.hero.tituloDestaque}</i></h1>
+          <p class="nome">{site.nome}</p>
+          <p class="sub">{home.hero.subtitulo}</p>
+          <p class="crp">{site.registro}</p>
+          <div class="acoes">
+            <a class="botao botao--claro" href={wa}>Agendar avaliação</a>
+            <a class="botao botao--contorno" href="#sobre">Conheça a Thaís</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao intro centro">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="right:-90px;top:-70px;width:380px" />
+      <div class="container">
+        <h2>{home.intro.titulo} <i>{home.intro.tituloDestaque}</i></h2>
+        <p>{home.intro.texto}</p>
+      </div>
+    </section>
+
+    <section id="atendimentos" class="secao atend">
+      <div class="container">
+        <h2>Como posso ajudar?</h2>
+        <div class="grade-atend">
+          {home.atendimentos.map((a) => (
+            <div class:list={["card-atend", { "card-atend--destaque": a.destaque }]} id={a.destaque ? "formacao" : undefined}>
+              <strong>{a.titulo}</strong>
+              {a.descricao && <small>{a.descricao}</small>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="frase fundo-verde" style={bg(bgVerde)}>
+      <div class="container"><h2>{home.frase.linha1}<br /><i>{home.frase.linha2}</i></h2></div>
+    </section>
+
+    <section class="secao etapas">
+      <img class="deco" src={linhas.src} alt="" aria-hidden="true" style="right:-140px;top:60px;width:460px" />
+      <div class="container">
+        <div class="cab centro">
+          <h2>{home.etapas.titulo} <i>{home.etapas.tituloDestaque}</i></h2>
+          <p>{home.etapas.texto}</p>
+        </div>
+        <ol class="lista-etapas">
+          {home.etapas.itens.map((e, i) => (
+            <li>
+              <span class="num" style={`background:${coresEtapa[i]}`}>{String(i + 1).padStart(2, "0")}</span>
+              <p class="eyebrow">{e.rotulo}</p>
+              <h3>{e.titulo}</h3>
+            </li>
+          ))}
+        </ol>
+        <p class="nota">{home.etapas.nota}</p>
+      </div>
+    </section>
+
+    <section id="sobre" class="secao sobre fundo-azul" style={bg(bgAzul)}>
+      <img class="deco" src={curvasAzul.src} alt="" aria-hidden="true" style="left:-120px;bottom:-140px;width:420px" />
+      <div class="container">
+        <div class="sobre-foto"><Image src={foto} alt="Thaís Serafim" widths={[480, 800]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
+        <div>
+          <h2>{home.sobre.titulo}<br /><i>{home.sobre.tituloDestaque}</i></h2>
+          <p class="texto">{home.sobre.texto}</p>
+          <p class="crp">{site.registro}</p>
+          <div class="destaques">
+            {home.sobre.destaques.map((d) => (
+              <div><b class:list={{ grande: d.grande }}>{d.valor}</b><span>{d.rotulo}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao faq-sec">
+      <div class="container">
+        <div>
+          <h2>Perguntas <i>frequentes.</i></h2>
+          <p>Ainda tem dúvidas? Clique em cada pergunta para abrir a resposta, ou fale comigo.</p>
+          <p>Ficou com outra dúvida? <a href="#contato">Escreva para mim</a>.</p>
+        </div>
+        <Faq itens={home.faq} />
+      </div>
+    </section>
+
+    <section id="contato" class="secao contato">
+      <div class="container">
+        <h2>Onde <i>atendo</i></h2>
+        <div class="locais">
+          {home.locais.map((l) => (
+            <div class="local">
+              <h3>{l.cidade}</h3>
+              <p class="nome">{l.nome}</p>
+              <p class="end">{l.endereco}</p>
+              <a href={mapsLink(l.endereco)} rel="noopener">Como chegar →</a>
+            </div>
+          ))}
+        </div>
+        <div class="cta">
+          <a class="botao" href={wa} data-evento="whatsapp_click">Fale pelo WhatsApp →</a>
+          {(preenchido(site.telefone) || preenchido(site.email)) && (
+            <p>{[preenchido(site.telefone) && site.telefone, preenchido(site.email) && site.email].filter(Boolean).join(" · ")}</p>
+          )}
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="rodape fundo-azul" style={bg(bgAzul)}>
+    <div class="container">
+      <div>
+        <div>
+          <a class="logo-corte" href="#home" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={424} /></a>
+          <p class="peq" style="margin-top:1rem">{site.registro}</p>
+        </div>
+        <div>
+          <p class="eyebrow">Navegue</p>
+          <nav aria-label="Rodapé">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+        </div>
+        <div>
+          <p class="eyebrow">Onde atendo</p>
+          <p style="margin-top:1rem">{home.locais.map((l) => <>{l.cidade} — {l.nome}<br /></>)}</p>
+        </div>
+        {(preenchido(site.instagram) || preenchido(site.facebook)) && (
+          <div>
+            <p class="eyebrow">Me siga</p>
+            <nav aria-label="Redes sociais">
+              {preenchido(site.instagram) && <a href={site.instagram} rel="noopener">Instagram</a>}
+              {preenchido(site.facebook) && <a href={site.facebook} rel="noopener">Facebook</a>}
+            </nav>
+          </div>
+        )}
+      </div>
+      <p class="legal">© {new Date().getFullYear()} Thaís Serafim — Todos os direitos reservados. · Desenvolvido por ELO Comunicação</p>
+    </div>
+  </footer>
 </Base>

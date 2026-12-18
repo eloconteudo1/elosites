@@ -1,4 +1,18 @@
-/* Paleta da Thaís. Valores provisórios, aguardando referências visuais. */
+/* Paleta da Thaís (extraída do layout aprovado no design). */
 :root {
-  --cor-primaria: #2f5d50;
+  --azul: #2f4157;
+  --verde: #45594a;
+  --bege: #d8c7bb;
+  --creme: #f5f1ee;
+  --marrom: #6c6056;
+  --marrom-escuro: #51483f;
+
+  --cor-primaria: var(--verde);
+  --cor-primaria-contraste: var(--creme);
+  --cor-fundo: var(--creme);
+  --cor-superficie: #fff;
+  --cor-texto: var(--azul);
+  --cor-texto-suave: var(--marrom);
+  --fonte-base: "DM Sans", system-ui, sans-serif;
+  --fonte-titulo: "Playfair Display", Georgia, serif;
 }

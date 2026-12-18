@@ -1,0 +1,21 @@
+---
+interface Props { itens: { p: string; r: string }[]; }
+const { itens } = Astro.props;
+---
+<div class="faq">
+  {itens.map((i, idx) => (
+    <details open={idx === 0}>
+      <summary>{i.p}</summary>
+      <p>{i.r}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { border-top: 1px solid color-mix(in srgb, var(--cor-texto-suave) 30%, transparent); }
+  details { border-bottom: 1px solid color-mix(in srgb, var(--cor-texto-suave) 30%, transparent); }
+  summary { list-style: none; cursor: pointer; display: flex; gap: 1rem; justify-content: space-between; align-items: flex-start; padding: 1.1rem 0; min-height: var(--tap); font-size: 1.0625rem; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--cor-primaria); }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0; padding: 0 0 1.25rem; max-width: 40rem; color: var(--cor-texto-suave); }
+</style>

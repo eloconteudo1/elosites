@@ -15,6 +15,9 @@ export interface SiteData {
   telefone: string;
   whatsapp: string;
   endereco: Endereco;
+  email?: string;
+  instagram?: string;
+  facebook?: string;
   gtmId?: string;
 }
 
@@ -23,6 +26,7 @@ export function whatsappLink(numero: string, mensagem = "Olá, encontrei você p
 }
 
 export function schemaPrincipal(site: SiteData) {
+  const telephone = site.telefone && !site.telefone.startsWith("PREENCHER") ? site.telefone : undefined;
   const address = {
     "@type": "PostalAddress",
     streetAddress: site.endereco.rua,
@@ -33,12 +37,12 @@ export function schemaPrincipal(site: SiteData) {
   };
   if (site.conselho === "CRP") {
     return [
-      { "@context": "https://schema.org", "@type": "ProfessionalService", name: site.nome, url: site.url, telephone: site.telefone, address },
+      { "@context": "https://schema.org", "@type": "ProfessionalService", name: site.nome, url: site.url, telephone, address },
       { "@context": "https://schema.org", "@type": "Person", name: site.nome, url: site.url, identifier: site.registro },
     ];
   }
   return [
-    { "@context": "https://schema.org", "@type": "Physician", name: site.nome, url: site.url, telephone: site.telefone, address, identifier: site.registro },
-    { "@context": "https://schema.org", "@type": "MedicalClinic", name: site.nome, url: site.url, telephone: site.telefone, address },
+    { "@context": "https://schema.org", "@type": "Physician", name: site.nome, url: site.url, telephone, address, identifier: site.registro },
+    { "@context": "https://schema.org", "@type": "MedicalClinic", name: site.nome, url: site.url, telephone, address },
   ];
 }
