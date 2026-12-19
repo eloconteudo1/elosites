@@ -48,7 +48,7 @@
 .qs-missao-grade { display: grid; gap: 2rem; align-items: center; }
 .qs-missao-foto { position: relative; }
 .qs-missao-foto .moldura { position: absolute; inset: 14px 14px -14px -14px; background: #dfe5dd; border-radius: 30px; }
-.qs-missao-foto img { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 26px; }
+.qs-missao-foto img { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 40% 30%; border-radius: 26px; }
 .qs-missao h2 { font-size: 2rem; }
 .qs-missao .destaque { margin-top: 1.2rem; font-size: 1.15rem; line-height: 1.5; font-weight: 700; color: var(--verde); }
 .qs-missao .texto { margin-top: 1rem; font-size: 1rem; line-height: 1.7; color: var(--marrom); }

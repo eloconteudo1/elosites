@@ -20,7 +20,7 @@ import site from "../data/site.json";
 import home from "../data/home.json";
 import q from "../data/quem-sou.json";
 import hero from "../assets/hero.webp";
-import consultorio from "../assets/consultorio.webp";
+import missao from "../assets/quem-sou/missao.webp";
 import abertura from "../assets/quem-sou/abertura.webp";
 import bgVerde from "../assets/bg-verde.webp";
 
@@ -62,7 +62,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
 
     <section class="qs-missao">
       <div class="container qs-missao-grade">
-        <div class="qs-missao-foto"><span class="moldura" aria-hidden="true"></span><Image src={consultorio} alt="Thaís Serafim em atendimento no consultório" widths={[600, 1000]} sizes="(min-width: 960px) 45vw, 100vw" /></div>
+        <div class="qs-missao-foto"><span class="moldura" aria-hidden="true"></span><Image src={missao} alt="Thaís Serafim analisando materiais de avaliação neuropsicológica" widths={[600, 1000]} sizes="(min-width: 960px) 45vw, 100vw" /></div>
         <div>
           <h2>{q.missao.titulo} {q.missao.tituloDestaque}</h2>
           <p class="destaque">{q.missao.destaque}</p>
