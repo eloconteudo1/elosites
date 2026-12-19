@@ -2,6 +2,7 @@
 import "@fontsource/playfair-display/400.css";
 import "@fontsource/playfair-display/400-italic.css";
 import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/700.css";
 import "@fontsource/dm-sans/300.css";
 import "@fontsource/dm-sans/400.css";
 import "@fontsource/dm-sans/500.css";
@@ -13,22 +14,31 @@ import { preenchido, mapsLink } from "@elo/theme/lib/links";
 import { whatsappLink } from "@elo/theme/lib/schema";
 import Topo from "../components/Topo.astro";
 import Rodape from "../components/Rodape.astro";
-import Icone from "../components/Icone.astro";
 import "../styles/paleta.css";
 import "../styles/home.css";
 import "../styles/atendimentos.css";
 import site from "../data/site.json";
 import home from "../data/home.json";
 import a from "../data/atendimentos.json";
-import fotoHero from "../assets/atendimentos/02-consultorio.webp";
-import fotoAlem from "../assets/atendimentos/01-cubos.webp";
-import fotoWisc from "../assets/atendimentos/04-wisc.webp";
+import fotoHero from "../assets/atendimentos/05-hero-wisc.webp";
+import fotoSessao from "../assets/atendimentos/06-sessao.webp";
+import fotoGrupo from "../assets/atendimentos/07-grupo.webp";
+import fotoCubos from "../assets/atendimentos/01-cubos.webp";
 import fotoPrancheta from "../assets/atendimentos/03-prancheta.webp";
-import fotoRegistro from "../assets/quem-sou/missao.webp";
-import bgVerde from "../assets/bg-verde.webp";
 import fotoUmuarama from "../assets/atendimentos/local-umuarama.webp";
 import fotoCampoMourao from "../assets/atendimentos/local-campo-mourao.webp";
+import bgVerde from "../assets/bg-verde.webp";
+import bgAzul from "../assets/bg-azul.webp";
+import curvasBege from "../assets/curvas-bege.svg";
+import curvasAzul from "../assets/curvas-azul.svg";
+import iTdah from "../assets/icones/tdah.svg";
+import iTea from "../assets/icones/tea.svg";
+import iAltas from "../assets/icones/altas-habilidades.svg";
+import iAprend from "../assets/icones/aprendizagem.svg";
+import iDiag from "../assets/icones/diagnosticos.svg";
+import iForm from "../assets/icones/formacao.svg";
 
+const icones: Record<string, ImageMetadata> = { tdah: iTdah, tea: iTea, altas: iAltas, aprendizagem: iAprend, diferencial: iDiag, orientacao: iForm };
 const fotosLocais: Record<string, ImageMetadata> = { umuarama: fotoUmuarama, "campo-mourao": fotoCampoMourao };
 const wa = (m: string) => preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, m) : "#contato";
 const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
@@ -37,67 +47,47 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
   <Topo atual="/atendimentos" />
   <main class="at">
     <section class="at-hero">
+      <div class="at-hero-foto"><Image src={fotoHero} alt="Thaís Serafim em seu consultório, com instrumentos de avaliação neuropsicológica" widths={[800, 1200, 1600]} sizes="(min-width: 960px) 62vw, 100vw" loading="eager" /></div>
       <div class="container at-hero-grade">
-        <div class="at-hero-foto"><Image src={fotoHero} alt="Thaís Serafim, neuropsicóloga, em seu consultório" widths={[480, 720]} sizes="(min-width: 960px) 460px, 100vw" loading="eager" /></div>
         <div class="at-hero-texto">
           <p class="rotulo">{a.hero.rotulo}</p>
           <h1>{a.hero.titulo} <i>{a.hero.tituloDestaque}</i></h1>
           <p class="apres">{a.hero.texto}</p>
           <div class="botoes">
             <a class="botao" href={wa(a.hero.mensagem)} data-evento="whatsapp_click">{a.hero.botao} <span aria-hidden="true">→</span></a>
-            <a class="botao botao--contorno" href="#como-funciona">{a.hero.botao2}</a>
+            <a class="botao botao--contorno" href="#ajuda">{a.hero.botao2}</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="at-oque">
+    <section class="secao at-oque">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="right:-90px;top:-70px;width:380px" />
       <div class="container at-oque-grade">
-        <div class="at-oque-foto">
-          <Image src={fotoWisc} alt="Thaís Serafim apresentando o livro de estímulos de um teste neuropsicológico" widths={[420, 640]} sizes="(min-width: 960px) 420px, 90vw" />
-          <span class="selo">Investigação individualizada</span>
+        <div class="at-arco">
+          <span class="forma forma--verde" aria-hidden="true"></span>
+          <span class="forma forma--bege" aria-hidden="true"></span>
+          <Image src={fotoSessao} alt="Thaís Serafim conduzindo uma sessão de avaliação" widths={[480, 640]} sizes="(min-width: 960px) 320px, 70vw" />
         </div>
         <div>
           <h2>{a.oque.titulo} <i>{a.oque.tituloDestaque}</i></h2>
           {a.oque.paragrafos.map((p) => <p class="corpo">{p}</p>)}
           <h3 class="at-sub">{a.oque.avaliadoTitulo}</h3>
-          <ul class="at-info-grade">
-            {a.oque.itens.map((i) => <li><span class="bola"><Icone nome={i.icone} tamanho={26} /></span><span><b>{i.titulo}</b><small>{i.sub}</small></span></li>)}
-          </ul>
+          <ul class="at-chips">{a.oque.itens.map((i) => <li>{i.titulo}</li>)}</ul>
         </div>
       </div>
     </section>
 
-    <section class="at-quem">
+    <section class="secao atend at-quem">
       <div class="container">
         <h2>{a.paraQuem.titulo} <i>{a.paraQuem.tituloDestaque}</i></h2>
-        <p class="corpo">{a.paraQuem.texto}</p>
-        <div class="at-quem-grade">
-          {a.paraQuem.itens.map((i, n) => <article class:list={["cor" + n]}><span class="ic"><Icone nome={i.icone} tamanho={56} /></span><h3>{i.titulo}</h3><p>{i.sub}</p></article>)}
-        </div>
-      </div>
-    </section>
-
-    <section class="at-sinais fundo-azul" style={bg(bgVerde)}>
-      <div class="container">
-        <h2>{a.sinais.titulo} <i>{a.sinais.tituloDestaque}</i></h2>
-        <p class="pergunta">{a.sinais.pergunta}</p>
-        <ul>{a.sinais.itens.map((i) => <li><Icone nome={i.icone} tamanho={34} /><span>{i.texto}</span></li>)}</ul>
-        <p class="fecho">{a.sinais.fecho}</p>
-      </div>
-    </section>
-
-    <section class="at-ajuda">
-      <div class="container">
-        <h2>{a.ajuda.titulo} <i>{a.ajuda.tituloDestaque}</i></h2>
-        <div class="at-ajuda-grade">
-          {a.ajuda.itens.map((i, n) => (
-            <a class:list={["card", n < 2 && "card--grande"]} href={wa(i.mensagem)} data-evento="whatsapp_click">
-              <span class="bola"><Icone nome={i.icone} tamanho={30} /></span>
-              <h3>{i.titulo}</h3>
-              <p>{i.sub}</p>
-              <span class="mais" aria-hidden="true">Saber mais →</span>
-            </a>
+        <p class="at-quem-texto">{a.paraQuem.texto}</p>
+        <div class="grade-atend at-quem-grade">
+          {a.paraQuem.itens.map((i, n) => (
+            <div class:list={["card-atend", { "card-atend--destaque": n === 1 }]}>
+              <strong>{i.titulo}</strong>
+              <small>{i.sub}</small>
+            </div>
           ))}
         </div>
       </div>
@@ -109,16 +99,32 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
         <div class="caixa">
           <h2>{a.caminho.titulo} <i>{a.caminho.tituloDestaque}</i></h2>
           <p>{a.caminho.texto}</p>
-          <ul>{a.caminho.itens.map((i) => <li><Icone nome={i.icone} tamanho={22} />{i.texto}</li>)}</ul>
+          <ul>{a.caminho.itens.map((i) => <li>{i.texto}</li>)}</ul>
         </div>
       </div>
     </section>
 
-    <section class="at-alem">
+    <section id="ajuda" class="secao atend">
+      <div class="container">
+        <h2>{a.ajuda.titulo} <i>{a.ajuda.tituloDestaque}</i></h2>
+        <div class="grade-atend">
+          {a.ajuda.itens.map((i, n) => (
+            <div class:list={["card-atend", { "card-atend--destaque": n === 5 }]}>
+              <img class="icone" src={icones[i.icone].src} alt="" width="84" height="84" loading="lazy" />
+              <strong><a href={wa(i.mensagem)} data-evento="whatsapp_click">{i.titulo}</a></strong>
+              <small>{i.sub}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="secao fundo-azul at-alem" style={bg(bgAzul)}>
+      <img class="deco" src={curvasAzul.src} alt="" aria-hidden="true" style="right:-120px;bottom:-140px;width:420px" />
       <div class="container at-alem-grade">
         <div class="at-alem-fotos">
-          <Image class="f1" src={fotoAlem} alt="Thaís Serafim durante uma avaliação, manipulando materiais clínicos" widths={[420, 640]} sizes="(min-width: 960px) 260px, 50vw" />
-          <Image class="f2" src={fotoRegistro} alt="Thaís Serafim em seu trabalho clínico" widths={[420, 640]} sizes="(min-width: 960px) 300px, 55vw" />
+          <Image class="f1" src={fotoCubos} alt="Thaís Serafim durante uma avaliação, manipulando materiais clínicos" widths={[420, 640]} sizes="(min-width: 960px) 260px, 50vw" />
+          <Image class="f2" src={fotoGrupo} alt="Thaís Serafim em atendimento com outras pessoas, analisando materiais" widths={[420, 640]} sizes="(min-width: 960px) 300px, 55vw" />
         </div>
         <div>
           <h2>{a.alem.titulo} <i>{a.alem.tituloDestaque}</i></h2>
@@ -128,27 +134,20 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
       </div>
     </section>
 
-    <section id="como-funciona" class="at-como">
+    <section class="secao faq-sec">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="left:-100px;bottom:-120px;width:360px" />
       <div class="container">
-        <h2>{a.como.titulo} <i>{a.como.tituloDestaque}</i></h2>
-        <p class="corpo">{a.como.texto}</p>
-        <ol class="at-linha">
-          {a.como.etapas.map((e, n) => <li><span class="no"><Icone nome={e.icone} tamanho={30} /></span><small>0{n + 1}</small><h3>{e.titulo}</h3><p>{e.sub}</p></li>)}
-        </ol>
-      </div>
-    </section>
-
-    <section class="at-faq">
-      <div class="container at-faq-grade">
-        <h2>{a.faq.titulo} <i>{a.faq.tituloDestaque}</i></h2>
+        <div class="faq-intro">
+          <h2>{a.faq.titulo} <i>{a.faq.tituloDestaque}</i></h2>
+          <p>Clique em cada pergunta para abrir a resposta, ou fale comigo.</p>
+        </div>
         <Faq itens={a.faq.itens} />
       </div>
     </section>
 
-    <section id="contato" class="secao contato at-locais">
+    <section id="contato" class="secao contato">
       <div class="container">
         <h2>{a.locais.titulo} <i>{a.locais.tituloDestaque}</i></h2>
-        <p class="corpo">{a.locais.texto}</p>
         <div class="locais">
           {home.locais.map((l) => (
             <div class="local">
