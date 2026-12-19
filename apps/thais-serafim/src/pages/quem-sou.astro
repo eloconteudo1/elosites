@@ -62,7 +62,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
 
     <section class="qs-missao">
       <div class="container qs-missao-grade">
-        <div class="qs-missao-foto"><span class="moldura" aria-hidden="true"></span><Image src={missao} alt="Thaís Serafim analisando materiais de avaliação neuropsicológica" widths={[600, 1000]} sizes="(min-width: 960px) 45vw, 100vw" /></div>
+        <div class="qs-missao-foto"><span class="moldura" aria-hidden="true"></span><Image src={missao} alt="Thaís Serafim em atendimento, fazendo anotações na clínica" widths={[600, 1000]} sizes="(min-width: 960px) 45vw, 100vw" /></div>
         <div>
           <h2>{q.missao.titulo} {q.missao.tituloDestaque}</h2>
           <p class="destaque">{q.missao.destaque}</p>
@@ -79,7 +79,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
           <a class="botao" href={q.ensino.link}>{q.ensino.botao}</a>
         </div>
         {fotosDocencia.length > 0 && (
-          <div class="qs-colagem">{fotosDocencia.slice(0, 4).map((f) => <Image src={f} alt="Thaís Serafim em atividade como professora e formadora" widths={[500, 900]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div>
+          <div class:list={["qs-colagem", { "qs-colagem--tres": fotosDocencia.length === 3 }]}>{fotosDocencia.slice(0, 4).map((f) => <Image src={f} alt="Thaís Serafim em atividade como professora e formadora" widths={[500, 900]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div>
         )}
       </div>
     </section>
