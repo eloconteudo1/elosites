@@ -21,20 +21,19 @@
     "titulo": "O que é a avaliação",
     "tituloDestaque": "neuropsicológica?",
     "paragrafos": [
-      "É um processo clínico especializado que investiga diferentes aspectos do funcionamento cognitivo, emocional e comportamental.",
-      "Por meio de entrevistas, observações clínicas e instrumentos psicológicos selecionados de acordo com cada caso, é possível identificar potencialidades, dificuldades e particularidades do funcionamento individual."
+      "Um processo clínico especializado que investiga o funcionamento cognitivo, emocional e comportamental por meio de entrevistas, observações e instrumentos psicológicos escolhidos para cada caso."
     ],
-    "avaliadoTitulo": "O que pode ser avaliado?",
+    "avaliadoTitulo": "O que pode ser avaliado",
     "itens": [
       {
         "icone": "atencao",
         "titulo": "Atenção",
-        "sub": "Direcionamento e manutenção do foco"
+        "sub": "Foco e concentração"
       },
       {
         "icone": "memoria",
         "titulo": "Memória",
-        "sub": "Registro e recuperação de informações"
+        "sub": "Registro e evocação"
       },
       {
         "icone": "linguagem",
@@ -54,14 +53,14 @@
       {
         "icone": "socio",
         "titulo": "Aspectos socioemocionais",
-        "sub": "Emoções e interações sociais"
+        "sub": "Emoções e relações"
       }
     ]
   },
   "paraQuem": {
     "titulo": "Para quem é",
     "tituloDestaque": "indicada?",
-    "texto": "A avaliação neuropsicológica pode ser realizada em diferentes fases da vida, respeitando as particularidades de cada etapa do desenvolvimento.",
+    "texto": "Em diferentes fases da vida, respeitando cada etapa do desenvolvimento.",
     "itens": [
       {
         "icone": "crianca",
@@ -71,12 +70,12 @@
       {
         "icone": "adolescente",
         "titulo": "Adolescentes",
-        "sub": "Dificuldades escolares, organização, autonomia e aspectos socioemocionais."
+        "sub": "Rotina escolar, organização, autonomia e emoções."
       },
       {
         "icone": "adulto",
         "titulo": "Adultos",
-        "sub": "Atenção, memória, organização da rotina e investigação de questões diagnósticas."
+        "sub": "Atenção, memória, rotina e dúvidas diagnósticas."
       }
     ]
   },
@@ -87,30 +86,30 @@
     "itens": [
       {
         "icone": "atencao",
-        "texto": "Dificuldade de manter a atenção em tarefas, aulas ou conversas"
+        "texto": "Dificuldade de manter a atenção"
       },
       {
         "icone": "memoria",
-        "texto": "Esquecimentos frequentes que interferem na rotina"
+        "texto": "Esquecimentos que atrapalham a rotina"
       },
       {
         "icone": "aprendizagem",
-        "texto": "Dificuldades no processo de aprendizagem"
+        "texto": "Dificuldades no aprendizado"
       },
       {
         "icone": "rotina",
-        "texto": "Desorganização de tempo, materiais e prazos"
+        "texto": "Desorganização de tempo e prazos"
       },
       {
         "icone": "escola",
-        "texto": "Mudanças de comportamento que preocupam a família ou a escola"
+        "texto": "Mudanças de comportamento que preocupam"
       },
       {
         "icone": "emocao",
-        "texto": "Dificuldade para lidar com emoções e relações sociais"
+        "texto": "Dificuldade com emoções e relações"
       }
     ],
-    "fecho": "Quando essas situações são recorrentes e interferem na qualidade de vida, a avaliação neuropsicológica pode ajudar a investigar suas causas."
+    "fecho": "Quando isso é recorrente e interfere na qualidade de vida, a avaliação pode ajudar a investigar as causas."
   },
   "ajuda": {
     "titulo": "Quando a avaliação",
@@ -119,37 +118,37 @@
       {
         "icone": "tdah",
         "titulo": "TDAH",
-        "sub": "Investigação de características relacionadas à atenção, impulsividade, hiperatividade e funções executivas.",
+        "sub": "Atenção, impulsividade, hiperatividade e funções executivas.",
         "mensagem": "Olá, gostaria de saber sobre a investigação de TDAH."
       },
       {
         "icone": "tea",
-        "titulo": "Transtorno do Espectro Autista (TEA)",
-        "sub": "Investigação de características do desenvolvimento, da comunicação, da interação social e do comportamento.",
+        "titulo": "TEA (Transtorno do Espectro Autista)",
+        "sub": "Desenvolvimento, comunicação, interação social e comportamento.",
         "mensagem": "Olá, gostaria de saber sobre a investigação de TEA."
       },
       {
         "icone": "altas",
         "titulo": "Altas habilidades e superdotação",
-        "sub": "Investigação de indicadores de potencial elevado e particularidades do perfil cognitivo.",
+        "sub": "Indicadores de potencial elevado e perfil cognitivo.",
         "mensagem": "Olá, gostaria de saber sobre a identificação de altas habilidades."
       },
       {
         "icone": "aprendizagem",
         "titulo": "Dificuldades de aprendizagem",
-        "sub": "Investigação de fatores associados às dificuldades de leitura, escrita, matemática e outras habilidades acadêmicas.",
+        "sub": "Leitura, escrita, matemática e outras habilidades acadêmicas.",
         "mensagem": "Olá, gostaria de saber sobre a investigação de dificuldades de aprendizagem."
       },
       {
         "icone": "diferencial",
         "titulo": "Diagnóstico diferencial",
-        "sub": "Investigação de características semelhantes que podem estar relacionadas a diferentes condições.",
+        "sub": "Características semelhantes entre diferentes condições.",
         "mensagem": "Olá, gostaria de saber sobre diagnóstico diferencial."
       },
       {
         "icone": "orientacao",
         "titulo": "Orientação familiar e escolar",
-        "sub": "Recomendações individualizadas para famílias, escolas e profissionais.",
+        "sub": "Recomendações para famílias, escolas e profissionais.",
         "mensagem": "Olá, gostaria de saber sobre orientação familiar e escolar."
       }
     ]
@@ -158,10 +157,8 @@
     "titulo": "Muito além dos",
     "tituloDestaque": "resultados de um teste",
     "paragrafos": [
-      "Uma avaliação neuropsicológica não se resume à aplicação de instrumentos ou ao cumprimento de um checklist.",
-      "Pessoas com dificuldades aparentemente semelhantes podem apresentar histórias, necessidades e perfis de funcionamento muito diferentes.",
-      "Por isso, meu trabalho é integrar os resultados da avaliação à história de vida, ao contexto e às particularidades de cada pessoa, aliando conhecimento científico, raciocínio clínico e sensibilidade.",
-      "É dessa forma que conduzo um processo diagnóstico individualizado, responsável e humanizado."
+      "Uma avaliação não se resume à aplicação de testes ou a um checklist. Pessoas com dificuldades parecidas podem ter histórias e perfis muito diferentes.",
+      "Por isso integro os resultados à história de vida e ao contexto de cada pessoa, aliando conhecimento científico, raciocínio clínico e sensibilidade."
     ],
     "assinatura": "Thaís Serafim",
     "cargo": "Psicóloga e Neuropsicóloga"
@@ -169,39 +166,51 @@
   "como": {
     "titulo": "Como funciona a avaliação",
     "tituloDestaque": "neuropsicológica?",
-    "texto": "Cada avaliação é planejada de acordo com a demanda apresentada e as necessidades individuais.",
+    "texto": "Planejada de acordo com a demanda e as necessidades de cada pessoa.",
     "etapas": [
       {
         "icone": "entrevista",
         "titulo": "Entrevista inicial",
-        "sub": "Levantamento da história de vida, do desenvolvimento, das queixas e do contexto familiar, escolar ou profissional."
+        "sub": "História de vida, desenvolvimento, queixas e contexto."
       },
       {
         "icone": "avaliacao",
-        "titulo": "Avaliação e aplicação de instrumentos",
-        "sub": "Realização de procedimentos clínicos e aplicação de instrumentos psicológicos selecionados conforme os objetivos da investigação."
+        "titulo": "Avaliação",
+        "sub": "Procedimentos clínicos e instrumentos selecionados para o caso."
       },
       {
         "icone": "analise",
-        "titulo": "Análise e integração dos resultados",
-        "sub": "Interpretação dos resultados considerando as entrevistas, observações clínicas, instrumentos utilizados e contexto individual."
+        "titulo": "Análise",
+        "sub": "Integração dos resultados, das observações e do contexto."
       },
       {
         "icone": "devolutiva",
-        "titulo": "Devolutiva e orientações",
-        "sub": "Apresentação dos resultados, entrega da documentação pertinente e orientações para os próximos passos."
+        "titulo": "Devolutiva",
+        "sub": "Resultados, documentação pertinente e orientações."
       }
     ]
   },
   "caminho": {
     "titulo": "Do olhar clínico ao",
     "tituloDestaque": "caminho a seguir",
-    "texto": "A avaliação neuropsicológica não termina na identificação de dificuldades ou no esclarecimento de um diagnóstico. Seus resultados podem contribuir para decisões mais fundamentadas sobre o cuidado e o desenvolvimento.",
+    "texto": "A avaliação vai além de identificar dificuldades: ela fundamenta decisões sobre o cuidado e o desenvolvimento.",
     "itens": [
-      "Compreensão das particularidades",
-      "Identificação de dificuldades e potencialidades",
-      "Esclarecimento de hipóteses diagnósticas",
-      "Orientações individualizadas"
+      {
+        "icone": "pessoa",
+        "texto": "Compreensão das particularidades"
+      },
+      {
+        "icone": "atencao",
+        "texto": "Dificuldades e potencialidades"
+      },
+      {
+        "icone": "diferencial",
+        "texto": "Hipóteses diagnósticas esclarecidas"
+      },
+      {
+        "icone": "orientacao",
+        "texto": "Orientações individualizadas"
+      }
     ]
   },
   "faq": {
@@ -254,7 +263,7 @@
   "fim": {
     "titulo": "Antes de nomear,",
     "tituloDestaque": "compreender.",
-    "texto": "Cada mente tem um jeito próprio de funcionar. Se você tem dúvidas sobre a avaliação neuropsicológica ou deseja saber mais sobre o atendimento, entre em contato.",
+    "texto": "Cada mente tem um jeito próprio de funcionar. Tire suas dúvidas e conheça o atendimento.",
     "botao": "Agendar pelo WhatsApp"
   }
 }

@@ -22,6 +22,9 @@ import home from "../data/home.json";
 import a from "../data/atendimentos.json";
 import fotoHero from "../assets/atendimentos/02-consultorio.webp";
 import fotoAlem from "../assets/atendimentos/01-cubos.webp";
+import fotoWisc from "../assets/atendimentos/04-wisc.webp";
+import fotoPrancheta from "../assets/atendimentos/03-prancheta.webp";
+import fotoRegistro from "../assets/quem-sou/missao.webp";
 import bgVerde from "../assets/bg-verde.webp";
 import fotoUmuarama from "../assets/atendimentos/local-umuarama.webp";
 import fotoCampoMourao from "../assets/atendimentos/local-campo-mourao.webp";
@@ -50,14 +53,16 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 
     <section class="at-oque">
       <div class="container at-oque-grade">
+        <div class="at-oque-foto">
+          <Image src={fotoWisc} alt="Thaís Serafim apresentando o livro de estímulos de um teste neuropsicológico" widths={[420, 640]} sizes="(min-width: 960px) 420px, 90vw" />
+          <span class="selo">Investigação individualizada</span>
+        </div>
         <div>
           <h2>{a.oque.titulo} <i>{a.oque.tituloDestaque}</i></h2>
           {a.oque.paragrafos.map((p) => <p class="corpo">{p}</p>)}
-        </div>
-        <div class="at-info">
-          <h3>{a.oque.avaliadoTitulo}</h3>
+          <h3 class="at-sub">{a.oque.avaliadoTitulo}</h3>
           <ul class="at-info-grade">
-            {a.oque.itens.map((i) => <li><Icone nome={i.icone} tamanho={38} /><b>{i.titulo}</b><span>{i.sub}</span></li>)}
+            {a.oque.itens.map((i) => <li><span class="bola"><Icone nome={i.icone} tamanho={26} /></span><span><b>{i.titulo}</b><small>{i.sub}</small></span></li>)}
           </ul>
         </div>
       </div>
@@ -68,7 +73,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
         <h2>{a.paraQuem.titulo} <i>{a.paraQuem.tituloDestaque}</i></h2>
         <p class="corpo">{a.paraQuem.texto}</p>
         <div class="at-quem-grade">
-          {a.paraQuem.itens.map((i) => <article><span class="ic"><Icone nome={i.icone} tamanho={44} /></span><h3>{i.titulo}</h3><p>{i.sub}</p></article>)}
+          {a.paraQuem.itens.map((i, n) => <article class:list={["cor" + n]}><span class="ic"><Icone nome={i.icone} tamanho={56} /></span><h3>{i.titulo}</h3><p>{i.sub}</p></article>)}
         </div>
       </div>
     </section>
@@ -77,7 +82,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
       <div class="container">
         <h2>{a.sinais.titulo} <i>{a.sinais.tituloDestaque}</i></h2>
         <p class="pergunta">{a.sinais.pergunta}</p>
-        <ul>{a.sinais.itens.map((i) => <li><Icone nome={i.icone} tamanho={30} /><span>{i.texto}</span></li>)}</ul>
+        <ul>{a.sinais.itens.map((i) => <li><Icone nome={i.icone} tamanho={34} /><span>{i.texto}</span></li>)}</ul>
         <p class="fecho">{a.sinais.fecho}</p>
       </div>
     </section>
@@ -86,20 +91,35 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
       <div class="container">
         <h2>{a.ajuda.titulo} <i>{a.ajuda.tituloDestaque}</i></h2>
         <div class="at-ajuda-grade">
-          {a.ajuda.itens.map((i) => (
-            <article>
-              <Icone nome={i.icone} tamanho={42} />
-              <h3><a href={wa(i.mensagem)} data-evento="whatsapp_click">{i.titulo}</a></h3>
+          {a.ajuda.itens.map((i, n) => (
+            <a class:list={["card", n < 2 && "card--grande"]} href={wa(i.mensagem)} data-evento="whatsapp_click">
+              <span class="bola"><Icone nome={i.icone} tamanho={30} /></span>
+              <h3>{i.titulo}</h3>
               <p>{i.sub}</p>
-            </article>
+              <span class="mais" aria-hidden="true">Saber mais →</span>
+            </a>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="at-banner">
+      <Image class="fundo" src={fotoPrancheta} alt="Thaís Serafim registrando observações clínicas durante uma avaliação" widths={[900, 1600]} sizes="100vw" />
+      <div class="container">
+        <div class="caixa">
+          <h2>{a.caminho.titulo} <i>{a.caminho.tituloDestaque}</i></h2>
+          <p>{a.caminho.texto}</p>
+          <ul>{a.caminho.itens.map((i) => <li><Icone nome={i.icone} tamanho={22} />{i.texto}</li>)}</ul>
         </div>
       </div>
     </section>
 
     <section class="at-alem">
       <div class="container at-alem-grade">
-        <div class="at-alem-foto"><Image src={fotoAlem} alt="Thaís Serafim durante uma avaliação, manipulando materiais clínicos" widths={[420, 640]} sizes="(min-width: 960px) 420px, 90vw" /></div>
+        <div class="at-alem-fotos">
+          <Image class="f1" src={fotoAlem} alt="Thaís Serafim durante uma avaliação, manipulando materiais clínicos" widths={[420, 640]} sizes="(min-width: 960px) 260px, 50vw" />
+          <Image class="f2" src={fotoRegistro} alt="Thaís Serafim em seu trabalho clínico" widths={[420, 640]} sizes="(min-width: 960px) 300px, 55vw" />
+        </div>
         <div>
           <h2>{a.alem.titulo} <i>{a.alem.tituloDestaque}</i></h2>
           {a.alem.paragrafos.map((p) => <p class="corpo">{p}</p>)}
@@ -113,18 +133,8 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
         <h2>{a.como.titulo} <i>{a.como.tituloDestaque}</i></h2>
         <p class="corpo">{a.como.texto}</p>
         <ol class="at-linha">
-          {a.como.etapas.map((e, n) => <li><span class="no"><Icone nome={e.icone} tamanho={34} /></span><small>Etapa {n + 1}</small><h3>{e.titulo}</h3><p>{e.sub}</p></li>)}
+          {a.como.etapas.map((e, n) => <li><span class="no"><Icone nome={e.icone} tamanho={30} /></span><small>0{n + 1}</small><h3>{e.titulo}</h3><p>{e.sub}</p></li>)}
         </ol>
-      </div>
-    </section>
-
-    <section class="at-caminho">
-      <div class="container at-caminho-grade">
-        <div>
-          <h2>{a.caminho.titulo} <i>{a.caminho.tituloDestaque}</i></h2>
-          <p class="corpo">{a.caminho.texto}</p>
-        </div>
-        <ul>{a.caminho.itens.map((i) => <li>{i}</li>)}</ul>
       </div>
     </section>
 
