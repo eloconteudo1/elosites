@@ -1,0 +1,166 @@
+---
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/dm-sans/300.css";
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/700.css";
+import { Image } from "astro:assets";
+import Base from "@elo/theme/layouts/Base.astro";
+import Faq from "@elo/theme/components/Faq.astro";
+import { preenchido, mapsLink } from "@elo/theme/lib/links";
+import { whatsappLink } from "@elo/theme/lib/schema";
+import Topo from "../components/Topo.astro";
+import Rodape from "../components/Rodape.astro";
+import Icone from "../components/Icone.astro";
+import "../styles/paleta.css";
+import "../styles/home.css";
+import "../styles/atendimentos.css";
+import site from "../data/site.json";
+import home from "../data/home.json";
+import a from "../data/atendimentos.json";
+import fotoHero from "../assets/atendimentos/02-consultorio.webp";
+import fotoAlem from "../assets/atendimentos/01-cubos.webp";
+import bgVerde from "../assets/bg-verde.webp";
+import mapaUmuarama from "../assets/mapa-umuarama.svg";
+import mapaCampoMourao from "../assets/mapa-campo-mourao.svg";
+
+const mapas: Record<string, ImageMetadata> = { umuarama: mapaUmuarama, "campo-mourao": mapaCampoMourao };
+const wa = (m: string) => preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, m) : "#contato";
+const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
+---
+<Base site={site as any} titulo="Avaliação neuropsicológica em Umuarama e Campo Mourão | Thaís Serafim" descricao="Avaliação neuropsicológica de crianças, adolescentes e adultos em Umuarama e Campo Mourão: investigação de TDAH, TEA, altas habilidades e dificuldades de aprendizagem, com Thaís Serafim (CRP 08/18558)." ogImage={fotoHero.src}>
+  <Topo atual="/atendimentos" />
+  <main class="at">
+    <section class="at-hero">
+      <div class="container at-hero-grade">
+        <div class="at-hero-foto"><Image src={fotoHero} alt="Thaís Serafim, neuropsicóloga, em seu consultório" widths={[480, 720]} sizes="(min-width: 960px) 460px, 100vw" loading="eager" /></div>
+        <div class="at-hero-texto">
+          <p class="rotulo">{a.hero.rotulo}</p>
+          <h1>{a.hero.titulo} <i>{a.hero.tituloDestaque}</i></h1>
+          <p class="apres">{a.hero.texto}</p>
+          <div class="botoes">
+            <a class="botao" href={wa(a.hero.mensagem)} data-evento="whatsapp_click">{a.hero.botao} <span aria-hidden="true">→</span></a>
+            <a class="botao botao--contorno" href="#como-funciona">{a.hero.botao2}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-oque">
+      <div class="container at-oque-grade">
+        <div>
+          <h2>{a.oque.titulo} <i>{a.oque.tituloDestaque}</i></h2>
+          {a.oque.paragrafos.map((p) => <p class="corpo">{p}</p>)}
+        </div>
+        <div class="at-info">
+          <h3>{a.oque.avaliadoTitulo}</h3>
+          <ul class="at-info-grade">
+            {a.oque.itens.map((i) => <li><Icone nome={i.icone} tamanho={38} /><b>{i.titulo}</b><span>{i.sub}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-quem">
+      <div class="container">
+        <h2>{a.paraQuem.titulo} <i>{a.paraQuem.tituloDestaque}</i></h2>
+        <p class="corpo">{a.paraQuem.texto}</p>
+        <div class="at-quem-grade">
+          {a.paraQuem.itens.map((i) => <article><span class="ic"><Icone nome={i.icone} tamanho={44} /></span><h3>{i.titulo}</h3><p>{i.sub}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="at-sinais fundo-azul" style={bg(bgVerde)}>
+      <div class="container">
+        <h2>{a.sinais.titulo} <i>{a.sinais.tituloDestaque}</i></h2>
+        <p class="pergunta">{a.sinais.pergunta}</p>
+        <ul>{a.sinais.itens.map((i) => <li><Icone nome={i.icone} tamanho={30} /><span>{i.texto}</span></li>)}</ul>
+        <p class="fecho">{a.sinais.fecho}</p>
+      </div>
+    </section>
+
+    <section class="at-ajuda">
+      <div class="container">
+        <h2>{a.ajuda.titulo} <i>{a.ajuda.tituloDestaque}</i></h2>
+        <div class="at-ajuda-grade">
+          {a.ajuda.itens.map((i) => (
+            <article>
+              <Icone nome={i.icone} tamanho={42} />
+              <h3><a href={wa(i.mensagem)} data-evento="whatsapp_click">{i.titulo}</a></h3>
+              <p>{i.sub}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="at-alem">
+      <div class="container at-alem-grade">
+        <div class="at-alem-foto"><Image src={fotoAlem} alt="Thaís Serafim durante uma avaliação, manipulando materiais clínicos" widths={[420, 640]} sizes="(min-width: 960px) 420px, 90vw" /></div>
+        <div>
+          <h2>{a.alem.titulo} <i>{a.alem.tituloDestaque}</i></h2>
+          {a.alem.paragrafos.map((p) => <p class="corpo">{p}</p>)}
+          <p class="assina"><span>{a.alem.assinatura}</span><small>{a.alem.cargo}</small></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="at-como">
+      <div class="container">
+        <h2>{a.como.titulo} <i>{a.como.tituloDestaque}</i></h2>
+        <p class="corpo">{a.como.texto}</p>
+        <ol class="at-linha">
+          {a.como.etapas.map((e, n) => <li><span class="no"><Icone nome={e.icone} tamanho={34} /></span><small>Etapa {n + 1}</small><h3>{e.titulo}</h3><p>{e.sub}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="at-caminho">
+      <div class="container at-caminho-grade">
+        <div>
+          <h2>{a.caminho.titulo} <i>{a.caminho.tituloDestaque}</i></h2>
+          <p class="corpo">{a.caminho.texto}</p>
+        </div>
+        <ul>{a.caminho.itens.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="at-faq">
+      <div class="container at-faq-grade">
+        <h2>{a.faq.titulo} <i>{a.faq.tituloDestaque}</i></h2>
+        <Faq itens={a.faq.itens} />
+      </div>
+    </section>
+
+    <section id="contato" class="secao contato at-locais">
+      <div class="container">
+        <h2>{a.locais.titulo} <i>{a.locais.tituloDestaque}</i></h2>
+        <p class="corpo">{a.locais.texto}</p>
+        <div class="locais">
+          {home.locais.map((l) => (
+            <div class="local">
+              <h3>{l.cidade}</h3>
+              <p class="nome">{l.nome}</p>
+              <p class="end">{l.endereco}</p>
+              <div class="mapa"><img src={mapas[l.mapa].src} alt="" aria-hidden="true" loading="lazy" /><span>Mapa provisório · {l.cidade}</span></div>
+              <a href={mapsLink(l.endereco)} rel="noopener">Como chegar →</a>
+              <a href={wa(`Olá, gostaria de agendar um atendimento em ${l.cidade}.`)} data-evento="whatsapp_click">WhatsApp →</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="at-fim fundo-verde" style={bg(bgVerde)}>
+      <div class="container">
+        <h2>{a.fim.titulo} <i>{a.fim.tituloDestaque}</i></h2>
+        <p>{a.fim.texto}</p>
+        <a class="botao botao--claro" href={wa(home.contato.mensagem)} data-evento="whatsapp_click">{a.fim.botao} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <Rodape />
+</Base>

@@ -1,0 +1,260 @@
+{
+  "_ajuda": "Textos da página Atendimentos. Edite aqui. Itens em '_confirmar' precisam da validação da Thaís antes de publicar (não aparecem no site).",
+  "_confirmar": [
+    "FAQ: 'Preciso ter uma suspeita diagnóstica?' e 'A participação da família é necessária?' (respostas genéricas, validar)",
+    "Duração e número de sessões (hoje o site diz que varia conforme a demanda)",
+    "Documentação entregue ao final (hoje: 'documentação pertinente')",
+    "Necessidade de encaminhamento médico",
+    "Endereços/fotos dos consultórios e links do Google Maps",
+    "Atendimento de crianças, adolescentes e adultos: confirmar faixas etárias"
+  ],
+  "hero": {
+    "rotulo": "Atendimentos",
+    "titulo": "Avaliação neuropsicológica.",
+    "tituloDestaque": "Compreender para orientar caminhos.",
+    "texto": "Uma investigação especializada do funcionamento cognitivo, emocional e comportamental, que considera a individualidade, a história e as necessidades de cada pessoa.",
+    "botao": "Agendar pelo WhatsApp",
+    "botao2": "Como funciona",
+    "mensagem": "Olá, gostaria de saber sobre a avaliação neuropsicológica."
+  },
+  "oque": {
+    "titulo": "O que é a avaliação",
+    "tituloDestaque": "neuropsicológica?",
+    "paragrafos": [
+      "É um processo clínico especializado que investiga diferentes aspectos do funcionamento cognitivo, emocional e comportamental.",
+      "Por meio de entrevistas, observações clínicas e instrumentos psicológicos selecionados de acordo com cada caso, é possível identificar potencialidades, dificuldades e particularidades do funcionamento individual."
+    ],
+    "avaliadoTitulo": "O que pode ser avaliado?",
+    "itens": [
+      {
+        "icone": "atencao",
+        "titulo": "Atenção",
+        "sub": "Direcionamento e manutenção do foco"
+      },
+      {
+        "icone": "memoria",
+        "titulo": "Memória",
+        "sub": "Registro e recuperação de informações"
+      },
+      {
+        "icone": "linguagem",
+        "titulo": "Linguagem",
+        "sub": "Compreensão e expressão"
+      },
+      {
+        "icone": "raciocinio",
+        "titulo": "Raciocínio",
+        "sub": "Resolução de problemas"
+      },
+      {
+        "icone": "executivas",
+        "titulo": "Funções executivas",
+        "sub": "Planejamento e organização"
+      },
+      {
+        "icone": "socio",
+        "titulo": "Aspectos socioemocionais",
+        "sub": "Emoções e interações sociais"
+      }
+    ]
+  },
+  "paraQuem": {
+    "titulo": "Para quem é",
+    "tituloDestaque": "indicada?",
+    "texto": "A avaliação neuropsicológica pode ser realizada em diferentes fases da vida, respeitando as particularidades de cada etapa do desenvolvimento.",
+    "itens": [
+      {
+        "icone": "crianca",
+        "titulo": "Crianças",
+        "sub": "Desenvolvimento, aprendizagem, atenção e comportamento."
+      },
+      {
+        "icone": "adolescente",
+        "titulo": "Adolescentes",
+        "sub": "Dificuldades escolares, organização, autonomia e aspectos socioemocionais."
+      },
+      {
+        "icone": "adulto",
+        "titulo": "Adultos",
+        "sub": "Atenção, memória, organização da rotina e investigação de questões diagnósticas."
+      }
+    ]
+  },
+  "sinais": {
+    "titulo": "Reconhecendo",
+    "tituloDestaque": "sinais",
+    "pergunta": "Você já percebeu alguma dessas situações?",
+    "itens": [
+      {
+        "icone": "atencao",
+        "texto": "Dificuldade de manter a atenção em tarefas, aulas ou conversas"
+      },
+      {
+        "icone": "memoria",
+        "texto": "Esquecimentos frequentes que interferem na rotina"
+      },
+      {
+        "icone": "aprendizagem",
+        "texto": "Dificuldades no processo de aprendizagem"
+      },
+      {
+        "icone": "rotina",
+        "texto": "Desorganização de tempo, materiais e prazos"
+      },
+      {
+        "icone": "escola",
+        "texto": "Mudanças de comportamento que preocupam a família ou a escola"
+      },
+      {
+        "icone": "emocao",
+        "texto": "Dificuldade para lidar com emoções e relações sociais"
+      }
+    ],
+    "fecho": "Quando essas situações são recorrentes e interferem na qualidade de vida, a avaliação neuropsicológica pode ajudar a investigar suas causas."
+  },
+  "ajuda": {
+    "titulo": "Quando a avaliação",
+    "tituloDestaque": "pode ajudar?",
+    "itens": [
+      {
+        "icone": "tdah",
+        "titulo": "TDAH",
+        "sub": "Investigação de características relacionadas à atenção, impulsividade, hiperatividade e funções executivas.",
+        "mensagem": "Olá, gostaria de saber sobre a investigação de TDAH."
+      },
+      {
+        "icone": "tea",
+        "titulo": "Transtorno do Espectro Autista (TEA)",
+        "sub": "Investigação de características do desenvolvimento, da comunicação, da interação social e do comportamento.",
+        "mensagem": "Olá, gostaria de saber sobre a investigação de TEA."
+      },
+      {
+        "icone": "altas",
+        "titulo": "Altas habilidades e superdotação",
+        "sub": "Investigação de indicadores de potencial elevado e particularidades do perfil cognitivo.",
+        "mensagem": "Olá, gostaria de saber sobre a identificação de altas habilidades."
+      },
+      {
+        "icone": "aprendizagem",
+        "titulo": "Dificuldades de aprendizagem",
+        "sub": "Investigação de fatores associados às dificuldades de leitura, escrita, matemática e outras habilidades acadêmicas.",
+        "mensagem": "Olá, gostaria de saber sobre a investigação de dificuldades de aprendizagem."
+      },
+      {
+        "icone": "diferencial",
+        "titulo": "Diagnóstico diferencial",
+        "sub": "Investigação de características semelhantes que podem estar relacionadas a diferentes condições.",
+        "mensagem": "Olá, gostaria de saber sobre diagnóstico diferencial."
+      },
+      {
+        "icone": "orientacao",
+        "titulo": "Orientação familiar e escolar",
+        "sub": "Recomendações individualizadas para famílias, escolas e profissionais.",
+        "mensagem": "Olá, gostaria de saber sobre orientação familiar e escolar."
+      }
+    ]
+  },
+  "alem": {
+    "titulo": "Muito além dos",
+    "tituloDestaque": "resultados de um teste",
+    "paragrafos": [
+      "Uma avaliação neuropsicológica não se resume à aplicação de instrumentos ou ao cumprimento de um checklist.",
+      "Pessoas com dificuldades aparentemente semelhantes podem apresentar histórias, necessidades e perfis de funcionamento muito diferentes.",
+      "Por isso, meu trabalho é integrar os resultados da avaliação à história de vida, ao contexto e às particularidades de cada pessoa, aliando conhecimento científico, raciocínio clínico e sensibilidade.",
+      "É dessa forma que conduzo um processo diagnóstico individualizado, responsável e humanizado."
+    ],
+    "assinatura": "Thaís Serafim",
+    "cargo": "Psicóloga e Neuropsicóloga"
+  },
+  "como": {
+    "titulo": "Como funciona a avaliação",
+    "tituloDestaque": "neuropsicológica?",
+    "texto": "Cada avaliação é planejada de acordo com a demanda apresentada e as necessidades individuais.",
+    "etapas": [
+      {
+        "icone": "entrevista",
+        "titulo": "Entrevista inicial",
+        "sub": "Levantamento da história de vida, do desenvolvimento, das queixas e do contexto familiar, escolar ou profissional."
+      },
+      {
+        "icone": "avaliacao",
+        "titulo": "Avaliação e aplicação de instrumentos",
+        "sub": "Realização de procedimentos clínicos e aplicação de instrumentos psicológicos selecionados conforme os objetivos da investigação."
+      },
+      {
+        "icone": "analise",
+        "titulo": "Análise e integração dos resultados",
+        "sub": "Interpretação dos resultados considerando as entrevistas, observações clínicas, instrumentos utilizados e contexto individual."
+      },
+      {
+        "icone": "devolutiva",
+        "titulo": "Devolutiva e orientações",
+        "sub": "Apresentação dos resultados, entrega da documentação pertinente e orientações para os próximos passos."
+      }
+    ]
+  },
+  "caminho": {
+    "titulo": "Do olhar clínico ao",
+    "tituloDestaque": "caminho a seguir",
+    "texto": "A avaliação neuropsicológica não termina na identificação de dificuldades ou no esclarecimento de um diagnóstico. Seus resultados podem contribuir para decisões mais fundamentadas sobre o cuidado e o desenvolvimento.",
+    "itens": [
+      "Compreensão das particularidades",
+      "Identificação de dificuldades e potencialidades",
+      "Esclarecimento de hipóteses diagnósticas",
+      "Orientações individualizadas"
+    ]
+  },
+  "faq": {
+    "titulo": "Dúvidas",
+    "tituloDestaque": "frequentes",
+    "itens": [
+      {
+        "p": "Quando procurar uma avaliação neuropsicológica?",
+        "r": "Quando existem dúvidas sobre o funcionamento cognitivo, dificuldades de aprendizagem, atenção, memória ou comportamento que necessitam de investigação especializada."
+      },
+      {
+        "p": "Preciso ter uma suspeita diagnóstica?",
+        "r": "Não necessariamente. Dúvidas sobre o funcionamento já são um bom motivo para conversar. No primeiro contato, a demanda é compreendida e se avalia se a avaliação neuropsicológica é o caminho indicado."
+      },
+      {
+        "p": "É possível investigar TDAH ou TEA na idade adulta?",
+        "r": "Sim. A avaliação pode ser realizada em diferentes fases da vida, incluindo a idade adulta, considerando a história e as particularidades de cada pessoa."
+      },
+      {
+        "p": "Preciso de encaminhamento médico?",
+        "r": "Em geral, não é necessário encaminhamento médico para procurar uma avaliação particular."
+      },
+      {
+        "p": "Quanto tempo dura uma avaliação?",
+        "r": "A duração varia conforme a demanda, a complexidade do caso e os procedimentos necessários. O planejamento é combinado na entrevista inicial."
+      },
+      {
+        "p": "A avaliação é a mesma coisa que psicoterapia?",
+        "r": "Não. A avaliação neuropsicológica é um processo de investigação, com etapas e objetivos definidos, voltado a compreender o funcionamento e orientar caminhos. A psicoterapia é um acompanhamento com outra proposta."
+      },
+      {
+        "p": "A avaliação pode ajudar quem já possui um diagnóstico?",
+        "r": "Pode. Ela contribui para compreender melhor o perfil de funcionamento, esclarecer dúvidas e subsidiar orientações individualizadas."
+      },
+      {
+        "p": "A participação da família é necessária?",
+        "r": "Na avaliação de crianças e adolescentes, a participação de familiares e responsáveis é importante, e a forma como isso acontece é combinada no primeiro contato."
+      },
+      {
+        "p": "O que recebo ao final da avaliação?",
+        "r": "Uma devolutiva com os resultados, a documentação pertinente e as orientações decorrentes da investigação."
+      }
+    ]
+  },
+  "locais": {
+    "titulo": "Locais de",
+    "tituloDestaque": "atendimento",
+    "texto": "Atendimento presencial em Umuarama e Campo Mourão."
+  },
+  "fim": {
+    "titulo": "Antes de nomear,",
+    "tituloDestaque": "compreender.",
+    "texto": "Cada mente tem um jeito próprio de funcionar. Se você tem dúvidas sobre a avaliação neuropsicológica ou deseja saber mais sobre o atendimento, entre em contato.",
+    "botao": "Agendar pelo WhatsApp"
+  }
+}
