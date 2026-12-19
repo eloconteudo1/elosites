@@ -113,3 +113,6 @@
 .qs-colagem--uma { grid-template-columns: 1fr; }
 .qs-colagem--uma img { aspect-ratio: 16 / 9; transform: none !important; border-radius: 8px !important; }
 @media (min-width: 960px) { .qs-colagem--uma { max-width: 960px; margin-inline: auto; } }
+.qs-colagem--duas { grid-template-columns: 1fr; gap: 1rem; }
+.qs-colagem--duas img { aspect-ratio: 4 / 3; transform: none !important; border-radius: 8px !important; }
+@media (min-width: 960px) { .qs-colagem--duas { grid-template-columns: 1fr 1fr; gap: 24px; } }

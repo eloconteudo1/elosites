@@ -78,7 +78,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
         </div>
       </div>
       {fotosDocencia.length > 0 && (
-        <div class="container"><div class:list={["qs-colagem", { "qs-colagem--uma": fotosDocencia.length === 1 }]}>{fotosDocencia.slice(0, 4).map((f) => <Image src={f} alt="Thaís Serafim em sala de aula, como professora e formadora" widths={[600, 1000, 1400]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div></div>
+        <div class="container"><div class:list={["qs-colagem", { "qs-colagem--uma": fotosDocencia.length === 1, "qs-colagem--duas": fotosDocencia.length === 2 }]}>{fotosDocencia.slice(0, 4).map((f) => <Image src={f} alt="Thaís Serafim em sala de aula, como professora e formadora" widths={[600, 1000, 1400]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div></div>
       )}
     </section>
 
