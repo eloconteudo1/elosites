@@ -1,0 +1,41 @@
+/* Movimento único do site. Sutil, rápido e desligado para quem pede menos movimento. */
+:root { --mov-dur: .6s; --mov-ease: cubic-bezier(.2, .7, .2, 1); }
+html { scroll-padding-top: 96px; }
+
+/* transições de interação: iguais em todo o site */
+.botao, .card-atend, .local, .nav-desk a, .menu-mob nav a, .rodape a, .faq summary, .wa, .at-chips li, .at-banner li { transition: transform .25s var(--mov-ease), box-shadow .25s var(--mov-ease), background-color .25s, color .25s, border-color .25s, opacity .25s; }
+.botao:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(47, 65, 87, .22); }
+.botao:active { transform: translateY(0); }
+.card-atend:hover, .local:hover { transform: translateY(-4px); box-shadow: 0 20px 36px rgba(47, 65, 87, .16); }
+.nav-desk a:hover { border-bottom-color: currentColor; }
+.faq summary:hover { color: var(--cor-primaria); }
+.faq summary::after { transition: transform .25s var(--mov-ease); }
+.faq details[open] > p { animation: mov-abrir .35s var(--mov-ease); }
+.wa:hover { transform: translateY(-2px); }
+
+@keyframes mov-abrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes mov-entrar { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mov-subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* entrada ao rolar: só se o JS estiver ativo (sem JS tudo aparece normalmente) */
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity var(--mov-dur) var(--mov-ease), transform var(--mov-dur) var(--mov-ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.js .rv.rv-ok { opacity: 1; transform: none; }
+.js .rv-foto { transform: scale(.97); }
+.js .rv-foto.rv-ok { transform: none; }
+
+/* entrada do topo da página e do botão flutuante */
+.topo { animation: mov-entrar .5s ease both; }
+.hero .container > *, .at-hero-texto > *, .qs-hero-texto > * { animation: mov-subir .7s var(--mov-ease) both; }
+.hero .container > *:nth-child(2), .at-hero-texto > *:nth-child(2), .qs-hero-texto > *:nth-child(2) { animation-delay: .08s; }
+.hero .container > *:nth-child(3), .at-hero-texto > *:nth-child(3), .qs-hero-texto > *:nth-child(3) { animation-delay: .16s; }
+.hero .container > *:nth-child(4), .at-hero-texto > *:nth-child(4), .qs-hero-texto > *:nth-child(4) { animation-delay: .24s; }
+.hero .container > *:nth-child(5), .at-hero-texto > *:nth-child(5), .qs-hero-texto > *:nth-child(5) { animation-delay: .32s; }
+.at-hero-foto, .qs-hero-foto { animation: mov-entrar .9s ease both; }
+.wa { animation: mov-subir .6s var(--mov-ease) .8s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rv { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -1,5 +1,6 @@
 ---
 import "../styles/tokens.css";
+import "../styles/movimento.css";
 import CookieBanner from "../components/CookieBanner.astro";
 import WhatsAppFloat from "../components/WhatsAppFloat.astro";
 import { schemaPrincipal } from "../lib/schema";
@@ -53,5 +54,30 @@ const og = ogImage ? new URL(ogImage, site.url).href : undefined;
     <slot />
     {preenchido(site.whatsapp) && <WhatsAppFloat numero={site.whatsapp} />}
     <CookieBanner />
+    <script is:inline>
+      (function () {
+        document.documentElement.classList.add("js");
+        var alvos = ".secao > .container > *, .qs-missao .container > *, .qs-ensino .container > *, .qs-aprender .container > *, .qs-faixa-azul .container > *, .qs-fim .container > *, .at-oque .container > *, .at-alem .container > *, .at-banner .caixa, .at-fim .container > *, .frase .container > *";
+        var filhos = ".grade-atend > *, .locais > *, .lista-etapas > *, .qs-mosaico > img, .at-chips > li";
+        var els = Array.prototype.slice.call(document.querySelectorAll(alvos));
+        els.forEach(function (e) { e.classList.add("rv"); if (e.querySelector("img") && e.children.length <= 3 && !e.matches("section")) e.classList.add("rv-foto"); });
+        document.querySelectorAll(filhos).forEach(function (e, n) {
+          e.classList.add("rv"); e.style.setProperty("--i", String(Math.min(Array.prototype.indexOf.call(e.parentNode.children, e), 5)));
+        });
+        var todos = document.querySelectorAll(".rv");
+        if (!("IntersectionObserver" in window)) { todos.forEach(function (e) { e.classList.add("rv-ok"); }); return; }
+        var io = new IntersectionObserver(function (lista) {
+          lista.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("rv-ok"); io.unobserve(x.target); } });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        todos.forEach(function (e) { io.observe(e); });
+        /* menu móvel: fecha ao tocar num link, fora do menu ou com Esc */
+        var menu = document.querySelector(".menu-mob");
+        if (menu) {
+          menu.addEventListener("click", function (e) { if (e.target.closest("nav a")) menu.removeAttribute("open"); });
+          document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.removeAttribute("open"); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape") menu.removeAttribute("open"); });
+        }
+      })();
+    </script>
   </body>
 </html>
