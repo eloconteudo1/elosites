@@ -22,7 +22,6 @@ import q from "../data/quem-sou.json";
 import hero from "../assets/hero.webp";
 import consultorio from "../assets/consultorio.webp";
 import abertura from "../assets/quem-sou/abertura.webp";
-import bgAzul from "../assets/bg-azul.webp";
 import bgVerde from "../assets/bg-verde.webp";
 
 const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, home.contato.mensagem) : "#contato";
@@ -35,14 +34,18 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
 <Base site={site as any} titulo="Quem sou | Thaís Serafim, neuropsicóloga em Umuarama e Campo Mourão" descricao="Conheça a trajetória da psicóloga e neuropsicóloga Thaís Serafim (CRP 08/18558): clínica, pesquisa, docência e formação." ogImage={hero.src}>
   <Topo atual="/quem-sou" />
   <main class="qs">
-    <section class="qs-hero fundo-azul" style={bg(bgAzul)}>
-      <div class="qs-hero-foto"><Image src={abertura} alt="Thaís Serafim" widths={[480, 640]} sizes="(min-width: 960px) 55vw, 100vw" loading="eager" /></div>
-      <div class="qs-hero-esfumado" aria-hidden="true"></div>
-      <div class="container qs-hero-conteudo">
+    <section class="qs-hero">
+      <div class="container qs-hero-grade">
         <div class="qs-hero-texto">
-          <p class="eyebrow">{q.hero.rotulo}</p>
-          <h1>{q.hero.titulo.replace(/ (\S+)$/, "\u00a0$1")} <i>{q.hero.tituloDestaque}</i></h1>
+          <h1>{q.hero.titulo} <i>{q.hero.tituloDestaque}</i></h1>
+          <p class="cargo">{q.hero.cargo}</p>
+          <p class="crp">{q.hero.crp}</p>
           <p class="apres">{q.hero.texto}</p>
+        </div>
+        <div class="qs-hero-foto">
+          <span class="forma forma--verde" aria-hidden="true"></span>
+          <span class="forma forma--bege" aria-hidden="true"></span>
+          <Image src={abertura} alt="Thaís Serafim" widths={[480, 640]} sizes="(min-width: 960px) 300px, 70vw" loading="eager" />
         </div>
       </div>
     </section>
@@ -73,10 +76,10 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
         <div>
           <h2>{q.ensino.titulo} {q.ensino.tituloDestaque}</h2>
           {q.ensino.paragrafos.map((p) => <p class="par">{p}</p>)}
-          <a class="botao" href={q.ensino.link}>{q.ensino.botao} <span aria-hidden="true">→</span></a>
+          <a class="botao" href={q.ensino.link}>{q.ensino.botao}</a>
         </div>
         {fotosDocencia.length > 0 && (
-          <div class:list={["qs-colagem", { "qs-colagem--uma": fotosDocencia.length === 1, "qs-colagem--impar": fotosDocencia.length % 2 === 1 && fotosDocencia.length > 1 }]}>{fotosDocencia.slice(0, 6).map((f) => <Image src={f} alt="Thaís Serafim em atividade como professora e formadora" widths={[500, 900]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div>
+          <div class="qs-colagem">{fotosDocencia.slice(0, 4).map((f) => <Image src={f} alt="Thaís Serafim em atividade como professora e formadora" widths={[500, 900]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div>
         )}
       </div>
     </section>
@@ -86,12 +89,11 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
         <div>
           <h2>{q.aprender.titulo} {q.aprender.tituloDestaque}</h2>
           <p class="qs-intro">{q.aprender.texto}</p>
-          <p class="lista-titulo">{q.aprender.listaTitulo}</p>
-          <ul class="qs-lista">{q.aprender.itens.map((i) => <li>{i}</li>)}</ul>
+          <ul class="qs-lista">{q.aprender.itens.map((i) => <li><b>{i.titulo}</b>{i.sub && <span>{i.sub}</span>}</li>)}</ul>
           {preenchido(q.aprender.lattes) && <a class="botao botao--contorno-escuro" href={q.aprender.lattes} rel="noopener">{q.aprender.lattesBotao} <span aria-hidden="true">↗</span></a>}
         </div>
         {fotosTrajetoria.length > 0 && (
-          <div class="qs-colagem qs-colagem--trajetoria">{fotosTrajetoria.slice(0, 3).map((f) => <Image src={f} alt="Momento da trajetória acadêmica e profissional de Thaís Serafim" widths={[500, 900]} sizes="(min-width: 960px) 30vw, 50vw" />)}</div>
+          <div class="qs-trajfotos"><span class="forma-fundo" aria-hidden="true"></span>{fotosTrajetoria.slice(0, 3).map((f) => <Image src={f} alt="Momento da trajetória acadêmica e profissional de Thaís Serafim" widths={[500, 900]} sizes="(min-width: 960px) 30vw, 50vw" />)}</div>
         )}
       </div>
     </section>
@@ -99,7 +101,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
     <section id="contato" class="qs-fim fundo-verde" style={bg(bgVerde)}>
       <div class="container qs-fim-grade">
         <p class="encerra">{q.encerramento.texto}</p>
-        <a class="botao botao--bege" href={wa} data-evento="whatsapp_click">{q.encerramento.botao} <span aria-hidden="true">→</span></a>
+        <a class="botao botao--contorno-claro" href={wa} data-evento="whatsapp_click">{q.encerramento.botao} <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>

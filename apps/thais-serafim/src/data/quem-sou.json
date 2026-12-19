@@ -1,10 +1,12 @@
 {
   "_ajuda": "Helô: textos da página Quem sou. Fotos: coloque os arquivos em src/assets/quem-sou/docencia (4 fotos) e src/assets/quem-sou/trajetoria. Link vazio = botão não aparece.",
   "hero": {
-    "titulo": "Muito prazer, sou a",
-    "tituloDestaque": "Thaís Serafim.",
+    "titulo": "Muito prazer,",
+    "tituloDestaque": "sou a Thaís Serafim.",
     "rotulo": "Psicóloga e neuropsicóloga | CRP 08/18558",
-    "texto": "Sou psicóloga, neuropsicóloga, professora universitária, pesquisadora e eterna aprendiz."
+    "texto": "Sou psicóloga, neuropsicóloga, professora universitária, pesquisadora e eterna aprendiz.",
+    "cargo": "Psicóloga e neuropsicóloga",
+    "crp": "CRP 08/18558"
   },
   "trajetoria": {
     "titulo": "Minha trajetória reúne",
@@ -35,12 +37,30 @@
     "texto": "O aprendizado contínuo faz parte do meu compromisso com a prática clínica, a ciência e a formação de outros profissionais.",
     "listaTitulo": "Formação acadêmica e profissional",
     "itens": [
-      "Doutorado em Psicologia — UEM",
-      "Mestrado em Sociedade e Desenvolvimento — UNESPAR",
-      "Especialização em Neuropsicologia — UNESC",
-      "Título de especialista em Avaliação Psicológica — CFP",
-      "MBA em Liderança e Estratégia Educacional",
-      "Graduação em Psicologia — UNIPAR"
+      {
+        "titulo": "Doutorado em Psicologia",
+        "sub": "Universidade Estadual de Maringá — UEM"
+      },
+      {
+        "titulo": "Mestrado em Sociedade e Desenvolvimento",
+        "sub": "Universidade Estadual do Paraná — UNESPAR"
+      },
+      {
+        "titulo": "Especialização em Neuropsicologia",
+        "sub": "UNESC"
+      },
+      {
+        "titulo": "Título de especialista em Avaliação Psicológica",
+        "sub": "CFP"
+      },
+      {
+        "titulo": "MBA em Liderança e Estratégia Educacional",
+        "sub": ""
+      },
+      {
+        "titulo": "Graduação em Psicologia",
+        "sub": "UNIPAR"
+      }
     ],
     "lattesBotao": "Acesse meu Currículo Lattes",
     "lattes": ""
