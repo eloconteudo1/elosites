@@ -113,3 +113,7 @@
 .qs-colagem--tres img:nth-child(2) { aspect-ratio: 3 / 2; height: auto; }
 .qs-colagem--tres img:nth-child(3) { aspect-ratio: 3 / 2; height: auto; }
 @media (min-width: 960px) { .qs-colagem--tres { gap: 16px; } }
+
+/* composição 3 fotos: paisagem em cima, dois retratos embaixo */
+.qs-trajfotos img:nth-of-type(1) { aspect-ratio: 3 / 2; }
+.qs-trajfotos img:nth-of-type(2), .qs-trajfotos img:nth-of-type(3) { aspect-ratio: 3 / 4; object-position: center 70%; }
