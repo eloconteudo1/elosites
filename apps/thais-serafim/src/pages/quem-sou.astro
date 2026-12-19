@@ -20,6 +20,7 @@ import site from "../data/site.json";
 import home from "../data/home.json";
 import q from "../data/quem-sou.json";
 import hero from "../assets/hero.webp";
+import abertura from "../assets/quem-sou/abertura.webp";
 import bgAzul from "../assets/bg-azul.webp";
 import bgVerde from "../assets/bg-verde.webp";
 
@@ -41,8 +42,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
           <p class="apres">{q.hero.texto}</p>
         </div>
         <div class="qs-hero-foto">
-          <span class="bloco" aria-hidden="true"></span>
-          <Image src={hero} alt="Thaís Serafim" widths={[480, 800, 1100]} sizes="(min-width: 960px) 440px, 80vw" loading="eager" />
+          <Image src={abertura} alt="Thaís Serafim" widths={[480, 640]} sizes="(min-width: 960px) 440px, 80vw" loading="eager" />
         </div>
       </div>
     </section>
