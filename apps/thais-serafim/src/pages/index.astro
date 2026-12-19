@@ -41,7 +41,7 @@ const mapas: Record<string, ImageMetadata> = { umuarama: mapaUmuarama, "campo-mo
 const coresEtapa = ["#45594A", "#63766A", "#7D8E7A", "#8A7260", "#6C6056", "#2F4157"];
 const menu = [
   ["#home", "Home"], ["#sobre", "Quem sou"], ["#atendimentos", "Atendimentos"],
-  ["#formacao", "Formações"], ["#contato", "Contato"],
+  ["#formacao", "Formações"], ["#conteudos", "Blog"], ["#contato", "Contato"],
 ];
 const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 ---
@@ -179,11 +179,8 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
             </div>
           ))}
         </div>
-        <div class="cta">
+        <div class="cta so-mob">
           <a class="botao" href={wa} data-evento="whatsapp_click">Fale pelo WhatsApp <span aria-hidden="true">→</span></a>
-          {(preenchido(site.telefone) || preenchido(site.email)) && (
-            <p>{[preenchido(site.telefone) && site.telefone, preenchido(site.email) && site.email].filter(Boolean).join(" · ")}</p>
-          )}
         </div>
       </div>
     </section>
@@ -199,12 +196,14 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
         </div>
         <div class="col-contato so-desk">
           <p class="eyebrow">Entre em contato</p>
-          {preenchido(site.whatsapp) && <p class="linha"><a href={wa} data-evento="whatsapp_click">WhatsApp {site.telefone}</a></p>}
-          <p class="linha">{home.locais.map((l) => <>{l.nome} — {l.cidade}<br /></>)}</p>
+          <p class="linha ico"><a class="ic" href={wa} aria-label="WhatsApp" data-evento="whatsapp_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.88 9.88 0 0 0-8.44 15.03L2.4 22l5.1-1.17A9.88 9.88 0 1 0 12.04 2Zm0 1.84a8.03 8.03 0 1 1-4.1 14.94l-.3-.18-2.6.6.56-2.52-.2-.32A8.03 8.03 0 0 1 12.04 3.84Zm4.6 10.3c-.23-.12-1.37-.68-1.58-.75-.21-.08-.37-.12-.53.12-.15.23-.6.75-.74.9-.14.16-.27.18-.5.06-.23-.12-.97-.36-1.85-1.14a6.9 6.9 0 0 1-1.28-1.59c-.13-.23-.01-.36.1-.47.1-.11.23-.28.35-.42.11-.15.15-.25.23-.4.08-.16.04-.3-.02-.42-.06-.12-.53-1.27-.72-1.74-.19-.45-.38-.39-.53-.4h-.45c-.16 0-.4.06-.62.3-.2.23-.82.8-.82 1.96s.84 2.27.96 2.43c.12.16 1.65 2.52 4 3.53.56.24 1 .39 1.33.5.56.17 1.07.15 1.48.09.45-.07 1.37-.56 1.57-1.1.19-.55.19-1.01.13-1.11-.05-.1-.2-.16-.43-.28Z" fill="currentColor" /></svg></a><span>WhatsApp</span></p>
+          <p class="linha ico alto"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.1 7-12a7 7 0 1 0-14 0c0 4.9 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></span><span>{[...home.locais].reverse().map((l) => <>{l.nome} — {l.cidade}<br /></>)}</span></p>
         </div>
         <div class="col-redes">
           <p class="eyebrow so-desk">Me siga</p>
-          <IconesSociais instagram={site.instagram} facebook={site.facebook} whatsapp={site.whatsapp} />
+          <span class="so-desk"><IconesSociais instagram={site.instagram} facebook={site.facebook} mostrarWhatsapp={false} /></span>
+          <span class="so-mob"><IconesSociais instagram={site.instagram} facebook={site.facebook} whatsapp={site.whatsapp} tamanho={26} /></span>
+          <p class="privacidade"><a href="#privacidade">Política de privacidade</a></p>
         </div>
       </div>
       <div class="legal">
