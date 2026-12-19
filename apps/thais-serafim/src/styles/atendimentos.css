@@ -99,3 +99,4 @@
   .at-fim h2, .at-fim h2 i { font-size: 3.2rem; }
 }
 .at-locais .local > a { margin-right: 1.6rem; }
+.at-locais .foto-local { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; margin-top: .9rem; display: block; }

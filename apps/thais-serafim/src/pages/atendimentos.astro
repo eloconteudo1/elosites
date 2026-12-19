@@ -23,10 +23,10 @@ import a from "../data/atendimentos.json";
 import fotoHero from "../assets/atendimentos/02-consultorio.webp";
 import fotoAlem from "../assets/atendimentos/01-cubos.webp";
 import bgVerde from "../assets/bg-verde.webp";
-import mapaUmuarama from "../assets/mapa-umuarama.svg";
-import mapaCampoMourao from "../assets/mapa-campo-mourao.svg";
+import fotoUmuarama from "../assets/atendimentos/local-umuarama.webp";
+import fotoCampoMourao from "../assets/atendimentos/local-campo-mourao.webp";
 
-const mapas: Record<string, ImageMetadata> = { umuarama: mapaUmuarama, "campo-mourao": mapaCampoMourao };
+const fotosLocais: Record<string, ImageMetadata> = { umuarama: fotoUmuarama, "campo-mourao": fotoCampoMourao };
 const wa = (m: string) => preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, m) : "#contato";
 const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 ---
@@ -145,7 +145,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
               <h3>{l.cidade}</h3>
               <p class="nome">{l.nome}</p>
               <p class="end">{l.endereco}</p>
-              <div class="mapa"><img src={mapas[l.mapa].src} alt="" aria-hidden="true" loading="lazy" /><span>Mapa provisório · {l.cidade}</span></div>
+              <Image class="foto-local" src={fotosLocais[l.mapa]} alt={`Recepção do ${l.nome}, em ${l.cidade}`} widths={[500, 800]} sizes="(min-width: 960px) 40vw, 90vw" />
               <a href={mapsLink(l.endereco)} rel="noopener">Como chegar →</a>
               <a href={wa(`Olá, gostaria de agendar um atendimento em ${l.cidade}.`)} data-evento="whatsapp_click">WhatsApp →</a>
             </div>
