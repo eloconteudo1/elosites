@@ -29,6 +29,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
 const fotos = (m: Record<string, { default: ImageMetadata }>) =>
   Object.entries(m).sort(([a], [b]) => a.localeCompare(b)).map(([, v]) => v.default);
 const fotosDocencia = fotos(import.meta.glob("../assets/quem-sou/docencia/*.{jpg,jpeg,png,webp}", { eager: true }));
+const fotosFim = fotos(import.meta.glob("../assets/quem-sou/encerramento/*.{jpg,jpeg,png,webp}", { eager: true }));
 const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.{jpg,jpeg,png,webp}", { eager: true }));
 ---
 <Base site={site as any} titulo="Quem sou | Thaís Serafim, neuropsicóloga em Umuarama e Campo Mourão" descricao="Conheça a trajetória da psicóloga e neuropsicóloga Thaís Serafim (CRP 08/18558): clínica, pesquisa, docência e formação." ogImage={hero.src}>
@@ -103,6 +104,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
         <p class="encerra">{q.encerramento.texto}</p>
         <a class="botao botao--contorno-claro" href={wa} data-evento="whatsapp_click">{q.encerramento.botao} <span aria-hidden="true">→</span></a>
       </div>
+      {fotosFim.length > 0 && <div class="container qs-mosaico">{fotosFim.slice(0, 5).map((f) => <Image src={f} alt="Thaís Serafim com alunos e participantes de aulas e formações" widths={[400, 800]} sizes="(min-width: 960px) 35vw, 50vw" />)}</div>}
     </section>
   </main>
   <Rodape />
