@@ -1,0 +1,119 @@
+---
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/dm-sans/300.css";
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/700.css";
+import { Image } from "astro:assets";
+import Base from "@elo/theme/layouts/Base.astro";
+import Faq from "@elo/theme/components/Faq.astro";
+import { preenchido, mapsLink } from "@elo/theme/lib/links";
+import { whatsappLink } from "@elo/theme/lib/schema";
+import Topo from "../../components/Topo.astro";
+import Rodape from "../../components/Rodape.astro";
+import "../../styles/paleta.css";
+import "../../styles/home.css";
+import "../../styles/atendimentos.css";
+import "../../styles/cidade.css";
+import "../../styles/padrao.css";
+import site from "../../data/site.json";
+import home from "../../data/home.json";
+import bgVerde from "../../assets/bg-verde.webp";
+import curvasBege from "../../assets/curvas-bege.svg";
+import fotoUmuarama from "../../assets/atendimentos/local-umuarama.webp";
+import fotoCampoMourao from "../../assets/atendimentos/local-campo-mourao.webp";
+import iTdah from "../../assets/icones/tdah.svg";
+import iTea from "../../assets/icones/tea.svg";
+import iAltas from "../../assets/icones/altas-habilidades.svg";
+import iAprend from "../../assets/icones/aprendizagem.svg";
+import iDiag from "../../assets/icones/diagnosticos.svg";
+
+export function getStaticPaths() {
+  return home.locais.map((l) => ({ params: { cidade: l.slug }, props: { l } }));
+}
+const { l } = Astro.props;
+const outra = home.locais.find((x) => x.slug !== l.slug)!;
+const fotos: Record<string, ImageMetadata> = { umuarama: fotoUmuarama, "campo-mourao": fotoCampoMourao };
+const icones = [iTdah, iTea, iAltas, iAprend, iDiag];
+const wa = (m: string) => preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, m) : "#contato";
+const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
+const msg = `Olá, gostaria de agendar uma avaliação neuropsicológica em ${l.cidade}.`;
+const faq = [
+  { p: `Onde fica o atendimento em ${l.cidade}?`, r: `O atendimento acontece no ${l.nome}, em ${l.endereco}. Use o botão "Como chegar" para abrir a rota no Google Maps.` },
+  { p: "Como agendo a avaliação?", r: "Pelo WhatsApp. Você conta a demanda e combinamos os próximos passos." },
+  { p: `Também atende em ${outra.cidade}?`, r: `Sim. O atendimento presencial também acontece no ${outra.nome}, em ${outra.cidade}.` },
+];
+---
+<Base site={site as any} titulo={`Neuropsicóloga em ${l.cidade} | Avaliação neuropsicológica | Thaís Serafim`} descricao={`Avaliação neuropsicológica de crianças, adolescentes e adultos em ${l.cidade} (${l.nome}), com Thaís Serafim, psicóloga e neuropsicóloga (CRP 08/18558).`} ogImage={fotos[l.mapa].src}>
+  <Topo atual="/atendimentos" />
+  <main class="at cidade">
+    <section class="cid-hero">
+      <div class="container cid-hero-grade">
+        <div class="cid-hero-texto">
+          <p class="rotulo">Atendimento presencial</p>
+          <h1>Neuropsicóloga em {l.cidade}. <i>Avaliação no {l.nome}.</i></h1>
+          <p class="apres">Avaliação neuropsicológica de crianças, adolescentes e adultos, com foco em compreender o funcionamento antes de nomear.</p>
+          <div class="botoes">
+            <a class="botao" href={wa(msg)} data-evento="whatsapp_click">Agendar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="botao botao--contorno" href={mapsLink(l.endereco)} rel="noopener">Como chegar</a>
+          </div>
+        </div>
+        <div class="cid-hero-foto"><Image src={fotos[l.mapa]} alt={`Recepção do ${l.nome}, em ${l.cidade}`} widths={[640, 960]} sizes="(min-width: 960px) 520px, 100vw" loading="eager" /></div>
+      </div>
+    </section>
+
+    <section class="secao cid-onde">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="right:-100px;top:-80px;width:380px" />
+      <div class="container cid-onde-grade">
+        <div>
+          <h2>Onde <i>fica</i></h2>
+          <p class="corpo">{l.nome}</p>
+          <p class="corpo">{l.endereco}</p>
+          <a class="botao botao--contorno" href={mapsLink(l.endereco)} rel="noopener">Abrir no Google Maps <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cid-trocar">
+          <p class="rotulo">Também atendo em</p>
+          <a href={`/atendimento/${outra.slug}/`}>{outra.cidade} <span aria-hidden="true">→</span></a>
+          <p class="clinica">{outra.nome}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao atend">
+      <div class="container">
+        <h2>O que investigo em <i>{l.cidade}</i></h2>
+        <div class="grade-atend">
+          {home.atendimentos.slice(0, 5).map((a, n) => (
+            <div class="card-atend">
+              <img class="icone" src={icones[n].src} alt="" width="84" height="84" loading="lazy" />
+              <strong><a href={wa(a.mensagem)} data-evento="whatsapp_click">{a.titulo}</a></strong>
+            </div>
+          ))}
+          <div class="card-atend card-atend--destaque">
+            <strong><a href="/atendimentos/">Ver todos os atendimentos</a></strong>
+            <small>Como funciona a avaliação neuropsicológica.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao faq-sec">
+      <div class="container">
+        <div class="faq-intro"><h2>Perguntas <i>frequentes.</i></h2></div>
+        <Faq itens={faq} />
+      </div>
+    </section>
+
+    <section class="at-fim fundo-verde" style={bg(bgVerde)}>
+      <div class="container">
+        <h2>Antes de nomear, <i>compreender.</i></h2>
+        <p>Fale comigo pelo WhatsApp para agendar em {l.cidade}.</p>
+        <a class="botao botao--claro" href={wa(msg)} data-evento="whatsapp_click">Agendar pelo WhatsApp <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <Rodape />
+</Base>

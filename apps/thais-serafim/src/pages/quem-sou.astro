@@ -110,7 +110,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
         <p class="encerra">{q.encerramento.texto}</p>
         <a class="botao botao--contorno-claro" href={wa} data-evento="whatsapp_click">{q.encerramento.botao} <span aria-hidden="true">→</span></a>
       </div>
-      {fotosFim.length > 0 && <div class="container qs-mosaico">{fotosFim.slice(0, 5).map((f) => <Image src={f} alt="Thaís Serafim com alunos e participantes de aulas e formações" widths={[400, 800]} sizes="(min-width: 960px) 35vw, 50vw" />)}</div>}
+      {fotosFim.length >= 5 && <div class="container qs-mosaico">{[fotosFim[2], fotosFim[4], fotosFim[3]].map((f, n) => <Image class:list={[n === 1 && "arco"]} src={f} alt="Thaís Serafim com alunos e participantes de aulas e formações" widths={[400, 800]} sizes="(min-width: 960px) 35vw, 50vw" />)}</div>}
     </section>
   </main>
   <Rodape />

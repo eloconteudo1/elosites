@@ -147,19 +147,19 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
       </div>
     </section>
 
-    <section id="contato" class="secao contato">
+    <section id="contato" class="secao at-cidades">
       <div class="container">
         <h2>{a.locais.titulo} <i>{a.locais.tituloDestaque}</i></h2>
-        <div class="locais">
+        <p class="corpo">{a.locais.texto}</p>
+        <div class="at-cidades-grade">
           {home.locais.map((l) => (
-            <div class="local">
-              <h3>{l.cidade}</h3>
-              <p class="nome">{l.nome}</p>
-              <p class="end">{l.endereco}</p>
-              <Image class="foto-local" src={fotosLocais[l.mapa]} alt={`Recepção do ${l.nome}, em ${l.cidade}`} widths={[500, 800]} sizes="(min-width: 960px) 40vw, 90vw" />
-              <a href={mapsLink(l.endereco)} rel="noopener">Como chegar →</a>
-              <a href={wa(`Olá, gostaria de agendar um atendimento em ${l.cidade}.`)} data-evento="whatsapp_click">WhatsApp →</a>
-            </div>
+            <a class="cidade-card" href={`/atendimento/${l.slug}/`}>
+              <Image src={fotosLocais[l.mapa]} alt={`Recepção do ${l.nome}, em ${l.cidade}`} widths={[500, 800]} sizes="(min-width: 960px) 40vw, 90vw" />
+              <span class="rotulo">Atendimento presencial</span>
+              <strong>{l.cidade}</strong>
+              <span class="clinica">{l.nome}</span>
+              <span class="ver">Ver página de {l.cidade} <span aria-hidden="true">→</span></span>
+            </a>
           ))}
         </div>
       </div>

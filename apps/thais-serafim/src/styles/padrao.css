@@ -56,3 +56,48 @@ html, body { overflow-x: clip; }
   #cookie-banner { left: 20px !important; right: auto !important; bottom: 20px !important; width: 460px !important; border-radius: 34px 8px 34px 8px !important; box-shadow: 0 20px 50px rgba(47,65,87,.25) !important; padding: 1.4rem 1.5rem !important; }
   #cookie-banner label { margin-right: 1rem; }
 }
+
+/* ===== MOLDURA ÚNICA DE FOTOS =====
+   Duas formas: retângulo de cantos arredondados (24px) e arco (topo em meia-lua).
+   Toda foto leva sombra suave + borda orgânica colorida (deslocada, alterna bege e verde-claro).
+   Heros usam esfumado e ficam sem moldura. */
+:root { --sombra-foto: 0 22px 44px rgba(47, 65, 87, .2); --borda-1: #dfe5dd; --borda-2: #d8c7bb; }
+.qs-colagem img, .qs-trajfotos img, .qs-missao .moldura img, .qs-missao img, .at-alem-fotos img, .at-arco img, .qs-hero-foto img, .at .foto-local, .qs-mosaico img {
+  box-shadow: var(--sombra-foto), 12px 12px 0 var(--borda-1) !important;
+}
+.qs-colagem img:nth-child(even), .qs-trajfotos img:nth-of-type(even), .at-alem-fotos .f2, .qs-mosaico img:nth-child(even) {
+  box-shadow: var(--sombra-foto), -12px 12px 0 var(--borda-2) !important;
+}
+/* o arco já tem formas atrás: só sombra */
+.at-arco img, .qs-hero-foto img { box-shadow: var(--sombra-foto) !important; }
+.qs-trajfotos .forma-fundo, .qs-missao .moldura { display: none; }
+.at-alem-fotos img { box-shadow: 0 22px 44px rgba(0,0,0,.3), 12px 12px 0 rgba(216,199,187,.55) !important; }
+.at-alem-fotos .f2 { border: 0 !important; box-shadow: 0 22px 44px rgba(0,0,0,.3), -12px 12px 0 rgba(223,229,221,.5) !important; }
+
+/* mosaico de encerramento: 1 arco ao centro + 2 retângulos escalonados */
+.qs-mosaico { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: end; margin-top: 2.4rem; padding-bottom: 14px; }
+.qs-mosaico img { width: 100%; height: auto; object-fit: cover; aspect-ratio: 3 / 4; border-radius: var(--raio-foto) !important; grid-column: auto !important; grid-row: auto !important; min-height: 0 !important; box-shadow: 0 18px 36px rgba(0,0,0,.3), 8px 8px 0 rgba(216,199,187,.6) !important; }
+.qs-mosaico img.arco { aspect-ratio: 2 / 3; border-radius: 999px 999px var(--raio-foto) var(--raio-foto) !important; box-shadow: 0 18px 36px rgba(0,0,0,.3), 0 8px 0 rgba(223,229,221,.6) !important; }
+.qs-mosaico img:first-child { margin-bottom: 0; }
+.qs-mosaico img:last-child { margin-bottom: 2.4rem; }
+@media (min-width: 960px) {
+  .qs-mosaico { grid-template-columns: 1fr 1.1fr 1fr; gap: 28px; max-width: 980px; margin-inline: auto; }
+  .qs-mosaico img:first-child { margin-bottom: 3.2rem; }
+  .qs-mosaico img:last-child { margin-bottom: 1.2rem; }
+}
+
+/* hero de Atendimentos: foto à esquerda, para não repetir a composição da Home */
+@media (min-width: 960px) {
+  .at-hero-foto { right: auto; left: 0; }
+  .at-hero-foto img { -webkit-mask-image: linear-gradient(to left, transparent, #000 35%) !important; mask-image: linear-gradient(to left, transparent, #000 35%) !important; object-position: 55% 25% !important; }
+  .at-hero-grade { display: flex; justify-content: flex-end; }
+  .at-hero-texto { max-width: 520px; }
+}
+@media (min-width: 960px) { main.at .at-hero-foto { width: 54% !important; } .at-hero-foto img { -webkit-mask-image: linear-gradient(to left, transparent, #000 28%) !important; mask-image: linear-gradient(to left, transparent, #000 28%) !important; } }
+.cid-hero-foto img, .cidade-card img { border-radius: var(--raio-foto) !important; box-shadow: var(--sombra-foto), 12px 12px 0 var(--borda-1) !important; }
+.cidade-card:nth-child(even) img { box-shadow: var(--sombra-foto), -12px 12px 0 var(--borda-2) !important; }
+@media (max-width: 959px) {
+  .qs-mosaico { grid-template-columns: 1fr 1fr !important; align-items: stretch !important; }
+  .qs-mosaico img.arco { grid-column: 1 !important; grid-row: 1 / span 2 !important; aspect-ratio: auto !important; height: 100% !important; }
+  .qs-mosaico img:first-child, .qs-mosaico img:last-child { margin: 0 !important; grid-column: 2 !important; aspect-ratio: 4 / 3 !important; }
+}

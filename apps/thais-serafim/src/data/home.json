@@ -138,13 +138,15 @@
       "cidade": "Umuarama",
       "nome": "Instituto Evoá",
       "endereco": "Av. Rio Grande do Norte, 4149 - Zona V, Umuarama - PR, 87504-000",
-      "mapa": "umuarama"
+      "mapa": "umuarama",
+      "slug": "umuarama"
     },
     {
       "cidade": "Campo Mourão",
       "nome": "Clínica Idealizze",
       "endereco": "Avenida Armelindo Trombini, 3426, Campo Mourão - PR",
-      "mapa": "campo-mourao"
+      "mapa": "campo-mourao",
+      "slug": "campo-mourao"
     }
   ],
   "contato": {
