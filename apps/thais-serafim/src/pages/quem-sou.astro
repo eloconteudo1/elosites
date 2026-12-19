@@ -16,6 +16,7 @@ import Rodape from "../components/Rodape.astro";
 import "../styles/paleta.css";
 import "../styles/home.css";
 import "../styles/quem-sou.css";
+import "../styles/padrao.css";
 import site from "../data/site.json";
 import home from "../data/home.json";
 import q from "../data/quem-sou.json";
@@ -23,6 +24,9 @@ import hero from "../assets/hero.webp";
 import missao from "../assets/quem-sou/missao.webp";
 import abertura from "../assets/quem-sou/abertura.webp";
 import bgVerde from "../assets/bg-verde.webp";
+import bgAzul from "../assets/bg-azul.webp";
+import curvasBege from "../assets/curvas-bege.svg";
+import curvasAzul from "../assets/curvas-azul.svg";
 
 const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, home.contato.mensagem) : "#contato";
 const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
@@ -51,7 +55,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
       </div>
     </section>
 
-    <section class="qs-faixa-azul">
+    <section class="qs-faixa-azul fundo-azul" style={bg(bgAzul)}>
       <div class="container qs-faixa-grade">
         <div class="qs-numero"><b>{q.trajetoria.numero}</b><span>{q.trajetoria.numeroRotulo}</span></div>
         <div>
@@ -73,6 +77,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
     </section>
 
     <section class="qs-ensino">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="right:-100px;top:-80px;width:380px" />
       <div class="container qs-ensino-grade">
         <div>
           <h2>{q.ensino.titulo} {q.ensino.tituloDestaque}</h2>
@@ -86,6 +91,7 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
     </section>
 
     <section class="qs-aprender">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="left:-120px;bottom:-120px;width:360px" />
       <div class="container qs-aprender-grade">
         <div>
           <h2>{q.aprender.titulo} {q.aprender.tituloDestaque}</h2>

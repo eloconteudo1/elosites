@@ -1,0 +1,38 @@
+/* PADRÃO ÚNICO DO SITE. Carregado por último em todas as páginas; vence as variações locais.
+   Regras: 1 escala de títulos; 1 ritmo de seções; 1 tamanho de botão; 1 raio de foto; fundos alternados
+   (creme, branco, bege, azul e verde com textura); curvas decorativas nas seções claras. */
+:root { --h2-mob: 1.9rem; --h2-desk: 46px; --pad-mob: 3rem; --pad-desk: 80px; --raio-foto: 24px; --branco: #fff; }
+
+/* títulos: mesma família, peso 400 e mesmo tamanho; itálico verde no destaque */
+main h2 { font-size: var(--h2-mob) !important; line-height: 1.1; letter-spacing: -.02em; font-weight: 400; }
+main h2 i { font-style: italic; }
+/* seções de cards (padrão da Home): título centralizado, peso 600 */
+main .atend h2, main .at-quem h2 { font-weight: 600 !important; text-align: center; }
+/* seções claras com fundo do site e títulos escuros; seções escuras com título creme */
+main .fundo-azul h2, main .fundo-verde h2, main .qs-faixa-azul h2, main .at-banner h2 { color: var(--creme) !important; }
+main .fundo-azul h2 i, main .fundo-verde h2 i, main .qs-faixa-azul h2 i, main .at-banner h2 i { color: var(--bege) !important; }
+
+/* ritmo vertical das seções */
+main .secao, main .qs-faixa-azul, main .qs-missao, main .qs-ensino, main .qs-aprender, main .qs-fim, main .at-fim, main .frase { padding-block: var(--pad-mob) !important; }
+main .qs-hero { padding-block: 2.4rem 3rem !important; }
+
+/* botões: um tamanho só */
+main .botao, .botao { min-height: 84px; }
+@media (max-width: 959px) { main .botao, .botao { min-height: 56px; } }
+.botao--contorno-claro, .botao--contorno { background: transparent !important; color: var(--creme) !important; border: 1px solid rgba(245,241,238,.7) !important; box-shadow: none !important; }
+.botao--contorno-escuro, .at .botao--contorno { background: transparent !important; color: var(--verde) !important; border: 1px solid var(--verde) !important; box-shadow: none !important; }
+
+/* fotos: mesmo raio */
+.qs-colagem img, .qs-trajfotos img, .qs-missao img, .qs-mosaico img, .at-alem-fotos img, .at .foto-local { border-radius: var(--raio-foto) !important; }
+.qs-hero, .at-hero, .at-oque { background: var(--creme) !important; }
+
+/* curvas decorativas nas seções claras (reaproveita .deco da Home) */
+.qs-ensino, .qs-aprender, .at-quem { position: relative; overflow: hidden; }
+.qs-ensino > .container, .qs-aprender > .container, .at-quem > .container { position: relative; z-index: 1; }
+
+@media (min-width: 960px) {
+  main h2 { font-size: var(--h2-desk) !important; line-height: 1.08; }
+  main .secao, main .qs-faixa-azul, main .qs-missao, main .qs-ensino, main .qs-aprender, main .qs-fim, main .at-fim, main .frase { padding-block: var(--pad-desk) !important; }
+  main .qs-hero { padding-block: 64px 80px !important; }
+  main .frase h2, main .at-fim h2, main .qs-faixa-azul h2 { font-size: var(--h2-desk) !important; }
+}

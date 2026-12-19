@@ -17,6 +17,7 @@ import Rodape from "../components/Rodape.astro";
 import "../styles/paleta.css";
 import "../styles/home.css";
 import "../styles/atendimentos.css";
+import "../styles/padrao.css";
 import site from "../data/site.json";
 import home from "../data/home.json";
 import a from "../data/atendimentos.json";
@@ -79,6 +80,7 @@ const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
     </section>
 
     <section class="secao atend at-quem">
+      <img class="deco" src={curvasBege.src} alt="" aria-hidden="true" style="right:-100px;bottom:-120px;width:380px" />
       <div class="container">
         <h2>{a.paraQuem.titulo} <i>{a.paraQuem.tituloDestaque}</i></h2>
         <p class="at-quem-texto">{a.paraQuem.texto}</p>
