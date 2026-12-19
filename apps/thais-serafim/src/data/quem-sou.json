@@ -1,0 +1,52 @@
+{
+  "_ajuda": "Helô: textos da página Quem sou. Fotos: coloque os arquivos em src/assets/quem-sou/docencia (4 fotos) e src/assets/quem-sou/trajetoria. Link vazio = botão não aparece.",
+  "hero": {
+    "titulo": "Muito prazer, sou a",
+    "tituloDestaque": "Thaís Serafim.",
+    "rotulo": "Psicóloga e neuropsicóloga | CRP 08/18558",
+    "texto": "Sou psicóloga, neuropsicóloga, professora universitária, pesquisadora e eterna aprendiz."
+  },
+  "trajetoria": {
+    "titulo": "Minha trajetória reúne",
+    "tituloDestaque": "experiência clínica, formação acadêmica, pesquisa e ensino.",
+    "numero": "12+",
+    "numeroRotulo": "anos de experiência clínica",
+    "texto": "Ao longo desses anos, busquei aprofundar meus conhecimentos para oferecer avaliações fundamentadas cientificamente, respeitando a singularidade de cada pessoa."
+  },
+  "missao": {
+    "titulo": "Minha missão na",
+    "tituloDestaque": "clínica...",
+    "destaque": "É conduzir pessoas a compreenderem quem são, como funcionam e o que realmente precisam.",
+    "texto": "Ao se (re)conhecerem em suas dificuldades e potencialidades, podem construir direcionamentos mais assertivos e alcançar uma vida mais leve, funcional e alinhada consigo mesmas."
+  },
+  "ensino": {
+    "titulo": "Mas ensinar também é",
+    "tituloDestaque": "uma paixão.",
+    "paragrafos": [
+      "Também atuo na área acadêmica. Sou pesquisadora, professora e eterna aprendiz.",
+      "Compartilho conhecimento por meio de palestras, cursos, mentorias, supervisões e consultorias."
+    ],
+    "botao": "Conheça meus cursos e formações",
+    "link": "/#formacao"
+  },
+  "aprender": {
+    "titulo": "E, para ensinar, nunca deixo de",
+    "tituloDestaque": "aprender.",
+    "texto": "O aprendizado contínuo faz parte do meu compromisso com a prática clínica, a ciência e a formação de outros profissionais.",
+    "listaTitulo": "Formação acadêmica e profissional",
+    "itens": [
+      "Doutorado em Psicologia — UEM",
+      "Mestrado em Sociedade e Desenvolvimento — UNESPAR",
+      "Especialização em Neuropsicologia — UNESC",
+      "Título de especialista em Avaliação Psicológica — CFP",
+      "MBA em Liderança e Estratégia Educacional",
+      "Graduação em Psicologia — UNIPAR"
+    ],
+    "lattesBotao": "Acesse meu Currículo Lattes",
+    "lattes": ""
+  },
+  "encerramento": {
+    "texto": "É esse compromisso com o conhecimento que levo para a clínica e para a formação de outros profissionais.",
+    "botao": "Entre em contato"
+  }
+}

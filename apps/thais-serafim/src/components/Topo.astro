@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import IconesSociais from "@elo/theme/components/IconesSociais.astro";
+import { preenchido } from "@elo/theme/lib/links";
+import { whatsappLink } from "@elo/theme/lib/schema";
+import site from "../data/site.json";
+import home from "../data/home.json";
+import logo from "../assets/logo-branco.png";
+import bgAzul from "../assets/bg-azul.webp";
+import { menu } from "../data/menu";
+const bg = (i: ImageMetadata) => `background-image:url(${i.src})`;
+const wa = preenchido(site.whatsapp) ? whatsappLink(site.whatsapp, home.contato.mensagem) : "#contato";
+const { atual = "/" } = Astro.props;
+---
+  <header class="topo fundo-azul" style={bg(bgAzul)}>
+    <div class="container">
+      <a class="logo-link" href="/" aria-label="Thaís Serafim, início"><Image src={logo} alt="Thaís Serafim" width={220} loading="eager" /></a>
+      <nav class="nav-desk" aria-label="Principal">{menu.map(([h, t], i) => <a href={h} aria-current={h === atual ? "true" : undefined}>{t}</a>)}</nav>
+      <div class="topo-acoes">
+        <a class="botao botao--bege" href={wa}><span class="so-desk">Agendar consulta</span><span class="so-mob">Agendar</span></a>
+        <details class="menu-mob">
+          <summary aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 13h18M3 19h12" stroke="#F5F1EE" stroke-width="1.6" fill="none" stroke-linecap="round" /></svg></summary>
+          <nav aria-label="Menu">{menu.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+        </details>
+      </div>
+    </div>
+  </header>
