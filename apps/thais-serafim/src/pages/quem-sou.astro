@@ -20,6 +20,7 @@ import site from "../data/site.json";
 import home from "../data/home.json";
 import q from "../data/quem-sou.json";
 import hero from "../assets/hero.webp";
+import consultorio from "../assets/consultorio.webp";
 import abertura from "../assets/quem-sou/abertura.webp";
 import bgAzul from "../assets/bg-azul.webp";
 import bgVerde from "../assets/bg-verde.webp";
@@ -34,73 +35,69 @@ const fotosTrajetoria = fotos(import.meta.glob("../assets/quem-sou/trajetoria/*.
 <Base site={site as any} titulo="Quem sou | Thaís Serafim, neuropsicóloga em Umuarama e Campo Mourão" descricao="Conheça a trajetória da psicóloga e neuropsicóloga Thaís Serafim (CRP 08/18558): clínica, pesquisa, docência e formação." ogImage={hero.src}>
   <Topo atual="/quem-sou" />
   <main class="qs">
-    <section class="qs-hero fundo-verde" style={bg(bgVerde)}>
-      <div class="container qs-hero-grade">
+    <section class="qs-hero fundo-azul" style={bg(bgAzul)}>
+      <div class="qs-hero-foto"><Image src={abertura} alt="Thaís Serafim" widths={[480, 640]} sizes="(min-width: 960px) 55vw, 100vw" loading="eager" /></div>
+      <div class="qs-hero-esfumado" aria-hidden="true"></div>
+      <div class="container qs-hero-conteudo">
         <div class="qs-hero-texto">
           <p class="eyebrow">{q.hero.rotulo}</p>
           <h1>{q.hero.titulo.replace(/ (\S+)$/, "\u00a0$1")} <i>{q.hero.tituloDestaque}</i></h1>
           <p class="apres">{q.hero.texto}</p>
         </div>
-        <div class="qs-hero-foto">
-          <Image src={abertura} alt="Thaís Serafim" widths={[480, 640]} sizes="(min-width: 960px) 440px, 80vw" loading="eager" />
-        </div>
       </div>
     </section>
 
-    <section class="qs-trajetoria">
-      <div class="container">
-        <h2>{q.trajetoria.titulo} <i>{q.trajetoria.tituloDestaque}</i></h2>
-        <div class="qs-pilulas" aria-hidden="true"><span>Experiência clínica</span><span>Formação acadêmica</span><span>Pesquisa</span><span>Ensino</span></div>
-        <div class="qs-trajetoria-corpo">
-          <div class="qs-numero"><b>{q.trajetoria.numero}</b><span>{q.trajetoria.numeroRotulo}</span></div>
+    <section class="qs-faixa-azul">
+      <div class="container qs-faixa-grade">
+        <div class="qs-numero"><b>{q.trajetoria.numero}</b><span>{q.trajetoria.numeroRotulo}</span></div>
+        <div>
+          <h2>{q.trajetoria.titulo} {q.trajetoria.tituloDestaque}</h2>
           <p>{q.trajetoria.texto}</p>
         </div>
       </div>
     </section>
 
     <section class="qs-missao">
-      <div class="container">
-        <span class="aspas" aria-hidden="true">“</span>
-        <p class="pre">{q.missao.titulo} <i>{q.missao.tituloDestaque}</i></p>
-        <blockquote>{q.missao.destaque}</blockquote>
-        <p class="texto">{q.missao.texto}</p>
+      <div class="container qs-missao-grade">
+        <div class="qs-missao-foto"><span class="moldura" aria-hidden="true"></span><Image src={consultorio} alt="Thaís Serafim em atendimento no consultório" widths={[600, 1000]} sizes="(min-width: 960px) 45vw, 100vw" /></div>
+        <div>
+          <h2>{q.missao.titulo} {q.missao.tituloDestaque}</h2>
+          <p class="destaque">{q.missao.destaque}</p>
+          <p class="texto">{q.missao.texto}</p>
+        </div>
       </div>
     </section>
 
-    <section class="qs-ensino fundo-azul" style={bg(bgAzul)}>
+    <section class="qs-ensino">
       <div class="container qs-ensino-grade">
-        <div class="qs-ensino-titulo">
-          <h2>{q.ensino.titulo} <i>{q.ensino.tituloDestaque}</i></h2>
+        <div>
+          <h2>{q.ensino.titulo} {q.ensino.tituloDestaque}</h2>
+          {q.ensino.paragrafos.map((p) => <p class="par">{p}</p>)}
+          <a class="botao" href={q.ensino.link}>{q.ensino.botao} <span aria-hidden="true">→</span></a>
         </div>
-        <div class="qs-ensino-texto">
-          {q.ensino.paragrafos.map((p, i) => <p class:list={{ destaque: i === 0 }}>{p}</p>)}
-          <a class="botao botao--bege" href={q.ensino.link}>{q.ensino.botao} <span aria-hidden="true">→</span></a>
-        </div>
+        {fotosDocencia.length > 0 && (
+          <div class:list={["qs-colagem", { "qs-colagem--uma": fotosDocencia.length === 1, "qs-colagem--impar": fotosDocencia.length % 2 === 1 && fotosDocencia.length > 1 }]}>{fotosDocencia.slice(0, 6).map((f) => <Image src={f} alt="Thaís Serafim em atividade como professora e formadora" widths={[500, 900]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div>
+        )}
       </div>
-      {fotosDocencia.length > 0 && (
-        <div class="container"><div class:list={["qs-colagem", { "qs-colagem--uma": fotosDocencia.length === 1, "qs-colagem--duas": fotosDocencia.length === 2 }]}>{fotosDocencia.slice(0, 4).map((f) => <Image src={f} alt="Thaís Serafim em sala de aula, como professora e formadora" widths={[600, 1000, 1400]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div></div>
-      )}
     </section>
 
     <section class="qs-aprender">
       <div class="container qs-aprender-grade">
-        <div class="qs-aprender-titulo">
-          <h2>{q.aprender.titulo} <i>{q.aprender.tituloDestaque}</i></h2>
-          <p>{q.aprender.texto}</p>
-          {preenchido(q.aprender.lattes) && <a class="botao" href={q.aprender.lattes} rel="noopener">{q.aprender.lattesBotao} <span aria-hidden="true">→</span></a>}
-        </div>
         <div>
-          <p class="eyebrow verde">{q.aprender.listaTitulo}</p>
-          <ol class="qs-linha">{q.aprender.itens.map((i) => <li>{i}</li>)}</ol>
+          <h2>{q.aprender.titulo} {q.aprender.tituloDestaque}</h2>
+          <p class="qs-intro">{q.aprender.texto}</p>
+          <p class="lista-titulo">{q.aprender.listaTitulo}</p>
+          <ul class="qs-lista">{q.aprender.itens.map((i) => <li>{i}</li>)}</ul>
+          {preenchido(q.aprender.lattes) && <a class="botao botao--contorno-escuro" href={q.aprender.lattes} rel="noopener">{q.aprender.lattesBotao} <span aria-hidden="true">↗</span></a>}
         </div>
+        {fotosTrajetoria.length > 0 && (
+          <div class="qs-colagem qs-colagem--trajetoria">{fotosTrajetoria.slice(0, 3).map((f) => <Image src={f} alt="Momento da trajetória acadêmica e profissional de Thaís Serafim" widths={[500, 900]} sizes="(min-width: 960px) 30vw, 50vw" />)}</div>
+        )}
       </div>
-      {fotosTrajetoria.length > 0 && (
-        <div class="container"><div class="qs-faixa">{fotosTrajetoria.map((f) => <Image src={f} alt="Momento da trajetória acadêmica e profissional de Thaís Serafim" widths={[400, 800]} sizes="(min-width: 960px) 25vw, 50vw" />)}</div></div>
-      )}
     </section>
 
     <section id="contato" class="qs-fim fundo-verde" style={bg(bgVerde)}>
-      <div class="container">
+      <div class="container qs-fim-grade">
         <p class="encerra">{q.encerramento.texto}</p>
         <a class="botao botao--bege" href={wa} data-evento="whatsapp_click">{q.encerramento.botao} <span aria-hidden="true">→</span></a>
       </div>
